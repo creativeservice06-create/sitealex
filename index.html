@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test deploy – sitealex</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 480px;
+      padding: 40px 32px;
+      border-radius: 16px;
+      background: #1e293b;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #16a34a;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 28px; margin-bottom: 12px; }
+    p { color: #94a3b8; line-height: 1.5; }
+    #time { margin-top: 20px; font-variant-numeric: tabular-nums; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Deploy OK</span>
+    <h1>Site-ul funcționează 🎉</h1>
+    <p>Dacă vezi pagina asta, conexiunea GitHub → Cloudflare face deploy corect.</p>
+    <p id="time"></p>
+  </main>
+  <script>
+    const el = document.getElementById("time");
+    const tick = () => { el.textContent = new Date().toLocaleString("ro-RO"); };
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
