@@ -151,11 +151,6 @@ section{padding:clamp(56px,8vw,104px) 0}
 .stp div::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:var(--r);background:var(--k);color:var(--or);font:700 1rem "IBM Plex Mono",monospace;display:grid;place-items:center}
 .stp p{margin:6px 0 0;font-size:.94rem;color:var(--st)}
 /* galerie */
-.bento{display:grid;gap:14px;grid-template-columns:1fr}
-.bento figure{margin:0;position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/3;background:var(--k)}
-.bento img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}.bento figure:hover img{transform:scale(1.05)}
-.bento figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,23,26,.88);color:var(--iv);padding:5px 12px;border-radius:3px}
-@media(min-width:760px){.bento{grid-template-columns:1.4fr 1fr;grid-template-rows:270px 270px}.bento figure{aspect-ratio:auto}.bento figure:first-child{grid-row:1/3}}
 /* faq */
 details{border-top:1px solid var(--cg);padding:20px 0}details:last-of-type{border-bottom:1px solid var(--cg)}
 summary{font:700 1.08rem "Space Grotesk",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
@@ -197,11 +192,29 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
 .dk{background-image:linear-gradient(rgba(244,242,236,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,242,236,.035) 1px,transparent 1px);background-size:40px 40px}
 .cg{background-image:linear-gradient(rgba(20,23,26,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,23,26,.05) 1px,transparent 1px);background-size:40px 40px}
 #contact{background:linear-gradient(rgba(244,242,236,.03) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(244,242,236,.03) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(20,23,26,.9),rgba(20,23,26,.94)),url(img/res-garden.webp) center/cover}
-.bento figure.dr{background-color:var(--k);color:var(--iv);background-image:linear-gradient(rgba(244,242,236,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(244,242,236,.06) 1px,transparent 1px);background-size:20px 20px}
-.bento figure.dr figcaption{bottom:auto;top:12px;left:12px}
-.bento figure.dr svg{display:block;width:100%;height:100%;padding:10px}
+/* portofoliu */
+.pfl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pfl button{font:600 .88rem Inter,sans-serif;color:var(--cg);background:transparent;border:1px solid var(--st);border-radius:var(--r);padding:9px 16px;cursor:pointer;transition:.2s}
+.pfl button:hover{border-color:var(--or);color:var(--iv)}.pfl button.on{background:var(--or);border-color:var(--or);color:var(--k)}
+.pfg{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.pfg li[hidden]{display:none}
+.pf{display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;cursor:zoom-in;background:var(--k2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;color:var(--iv);font:inherit;transition:transform .25s,border-color .25s}
+.pf:hover,.pf:focus-visible{transform:translateY(-3px);border-color:var(--or);outline:0}
+.pp{display:flex;align-items:center;justify-content:center;background:#fff;aspect-ratio:4/3;padding:10px;border-bottom:3px solid var(--or)}
+.pp img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.pc{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}.pc b{font:600 .98rem/1.3 "Space Grotesk",sans-serif}.pc .m{color:var(--or)}
+.pfn{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:30px}.pfn .m{color:var(--cg)}
+.lb{position:fixed;inset:0;z-index:200;background:#0a0c0e;display:flex;flex-direction:column}.lb[hidden]{display:none}
+.lbt,.lbb{display:flex;align-items:center;gap:14px;padding:12px 18px;color:var(--iv)}.lbt b{flex:1;font:600 1rem "Space Grotesk",sans-serif}.lbt .m{color:var(--or)}
+.lbt button,.lbb button{background:none;border:1px solid #4b555c;border-radius:var(--r);color:var(--iv);font:600 1rem Inter,sans-serif;min-width:46px;height:46px;padding:0 14px;cursor:pointer}.lbt button:hover,.lbb button:hover{border-color:var(--or);color:var(--or)}
+.lbb{justify-content:center}.lbb .m{color:var(--cg);min-width:70px;text-align:center}
+.lbs{flex:1;overflow:auto;display:flex;padding:8px 18px;min-height:0}
+.lbs img{margin:auto;background:#fff;max-width:100%;max-height:100%;cursor:zoom-in;display:block}
+.lbs.z img{max-width:none;max-height:none;width:230%;cursor:zoom-out;margin:0}
+body.nolb{overflow:hidden}
+@media(max-width:700px){.pfg{grid-template-columns:1fr 1fr;gap:10px}.pc{padding:10px 12px 12px}.pc b{font-size:.84rem}.pp{padding:6px}.pfl{flex-wrap:nowrap;overflow-x:auto;margin-right:-22px;padding-right:22px;scrollbar-width:none}.pfl button{white-space:nowrap}.lbt,.lbb{padding:10px 12px;gap:10px}.lbs{padding:6px}.lbs.z img{width:300%}}
+@media(max-width:430px){.pfg{grid-template-columns:1fr}}
 /* mobil: detalii */
-@media(max-width:759px){.bento{grid-template-columns:1fr 1fr}.bento figure{aspect-ratio:1/1}.bento figure:first-child{grid-column:1/-1;aspect-ratio:16/11}.bento figcaption{left:8px;bottom:8px;font-size:.6rem;padding:3px 8px}}
 @media(max-width:700px){
  .cl{display:none}
  .fr{grid-template-columns:1fr;gap:14px}
@@ -326,7 +339,7 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
 
 <header class="hd" id="hd"><div class="w">
   <a class="lg" href="#sus" aria-label="HARDGRID, acasă"><svg><use href="#sy"/></svg><span><b>HARDGRID<i></i></b><small>Studio tehnic de proiectare</small></span></a>
-  <nav class="mn" id="mn" aria-label="Meniu principal"><a href="#sus">Acasă</a><a href="#servicii">Servicii</a><a href="#deviz">Devize</a><a href="#proces">Cum lucrăm</a><a href="#proiecte">Proiecte</a><a href="#intrebari">Întrebări</a><a href="#contact">Contact</a>
+  <nav class="mn" id="mn" aria-label="Meniu principal"><a href="#sus">Acasă</a><a href="#servicii">Servicii</a><a href="#portofoliu">Portofoliu</a><a href="#deviz">Devize</a><a href="#proces">Cum lucrăm</a><a href="#intrebari">Întrebări</a><a href="#contact">Contact</a>
     <div class="mc"><a class="btn" href="#contact">Solicită o ofertă</a><a class="btn o" data-wa target="_blank" rel="noopener">WhatsApp</a></div></nav>
   <a class="tel" data-tel><svg class="ic"><use href="#ph"/></svg><span data-tt>Sună</span></a>
   <button class="bg" id="bg" aria-label="Deschide meniul" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -363,6 +376,20 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
   </div>
   <p class="note">Oferim și consultanță tehnică pentru situații apărute pe șantier, în Brașov și în împrejurimi.</p>
 </div></section>
+
+<section class="dk" id="portofoliu"><div class="w">
+  <div class="hdg rv"><div class="m eb">Portofoliu</div><h2>Planșe de rezistență și arhitectură realizate</h2><p>Extrase din documentații executate: fundații, planșee, grinzi, stâlpi, șarpantă și arhitectură. Apasă pe o planșă ca să o vezi mărită.</p></div>
+  <div class="pfl rv" role="group" aria-label="Filtrează planșele"><button type="button" class="on" data-f="all">Toate</button><button type="button" data-f="fu">Fundații</button><button type="button" data-f="pl">Planșee</button><button type="button" data-f="gs">Grinzi și stâlpi</button><button type="button" data-f="ac">Acoperiș</button><button type="button" data-f="arh">Arhitectură</button></div>
+  <ul class="pfg rv" id="pfg"><li data-c="arh"><button type="button" class="pf" data-i="0"><span class="pp"><img src="img/pf-01.webp" alt="Planșă: Plan de arhitectură, parter" loading="lazy" width="897" height="723"></span><span class="pc"><b>Plan de arhitectură, parter</b><span class="m">Arhitectură</span></span></button></li><li data-c="pl"><button type="button" class="pf" data-i="1"><span class="pp"><img src="img/pf-02.webp" alt="Planșă: Armare superioară placă peste etaj" loading="lazy" width="867" height="695"></span><span class="pc"><b>Armare superioară placă peste etaj</b><span class="m">Planșee</span></span></button></li><li data-c="arh"><button type="button" class="pf" data-i="2"><span class="pp"><img src="img/pf-03.webp" alt="Planșă: Secțiune de arhitectură" loading="lazy" width="908" height="686"></span><span class="pc"><b>Secțiune de arhitectură</b><span class="m">Arhitectură</span></span></button></li><li data-c="gs"><button type="button" class="pf" data-i="3"><span class="pp"><img src="img/pf-04.webp" alt="Planșă: Armare grinzi peste etaj" loading="lazy" width="1057" height="853"></span><span class="pc"><b>Armare grinzi peste etaj</b><span class="m">Grinzi și stâlpi</span></span></button></li><li data-c="pl"><button type="button" class="pf" data-i="4"><span class="pp"><img src="img/pf-05.webp" alt="Planșă: Armare superioară placă peste parter" loading="lazy" width="992" height="815"></span><span class="pc"><b>Armare superioară placă peste parter</b><span class="m">Planșee</span></span></button></li><li data-c="fu"><button type="button" class="pf" data-i="5"><span class="pp"><img src="img/pf-06.webp" alt="Planșă: Secțiuni de fundație 1-1, 2-2, 3-3" loading="lazy" width="1290" height="441"></span><span class="pc"><b>Secțiuni de fundație 1-1, 2-2, 3-3</b><span class="m">Fundații</span></span></button></li><li data-c="fu"><button type="button" class="pf" data-i="6"><span class="pp"><img src="img/pf-07.webp" alt="Planșă: Armare fundații și extras de armătură" loading="lazy" width="1476" height="730"></span><span class="pc"><b>Armare fundații și extras de armătură</b><span class="m">Fundații</span></span></button></li><li data-c="fu"><button type="button" class="pf" data-i="7"><span class="pp"><img src="img/pf-08.webp" alt="Planșă: Plan general de fundații" loading="lazy" width="1097" height="891"></span><span class="pc"><b>Plan general de fundații</b><span class="m">Fundații</span></span></button></li><li data-c="fu"><button type="button" class="pf" data-i="8"><span class="pp"><img src="img/pf-09.webp" alt="Planșă: Detalii de fundare DET 1–3" loading="lazy" width="1296" height="540"></span><span class="pc"><b>Detalii de fundare DET 1–3</b><span class="m">Fundații</span></span></button></li><li data-c="gs"><button type="button" class="pf" data-i="9"><span class="pp"><img src="img/pf-10.webp" alt="Planșă: Armare centuri și grinzi, parter" loading="lazy" width="1113" height="745"></span><span class="pc"><b>Armare centuri și grinzi, parter</b><span class="m">Grinzi și stâlpi</span></span></button></li><li data-c="gs"><button type="button" class="pf" data-i="10"><span class="pp"><img src="img/pf-11.webp" alt="Planșă: Armare stâlpi SB1–SB5" loading="lazy" width="1135" height="625"></span><span class="pc"><b>Armare stâlpi SB1–SB5</b><span class="m">Grinzi și stâlpi</span></span></button></li><li data-c="ac"><button type="button" class="pf" data-i="11"><span class="pp"><img src="img/pf-12.webp" alt="Planșă: Plan șarpantă" loading="lazy" width="1147" height="796"></span><span class="pc"><b>Plan șarpantă</b><span class="m">Acoperiș</span></span></button></li><li data-c="fu"><button type="button" class="pf" data-i="12"><span class="pp"><img src="img/pf-13.webp" alt="Planșă: Plan de fundații cu detalii" loading="lazy" width="1155" height="740"></span><span class="pc"><b>Plan de fundații cu detalii</b><span class="m">Fundații</span></span></button></li><li data-c="pl"><button type="button" class="pf" data-i="13"><span class="pp"><img src="img/pf-14.webp" alt="Planșă: Plan cofraj planșeu peste etaj" loading="lazy" width="881" height="697"></span><span class="pc"><b>Plan cofraj planșeu peste etaj</b><span class="m">Planșee</span></span></button></li></ul>
+  <div class="pfn"><span class="m">14 planșe afișate</span><a class="btn" href="#contact" data-svc="Proiect de rezistență">Vreau o documentație similară</a></div>
+</div></section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Vizualizare planșă">
+  <div class="lbt"><span class="m" id="lbc"></span><b id="lbn"></b><button type="button" id="lbx" aria-label="Închide">✕</button></div>
+  <div class="lbs" id="lbs"><img id="lbi" alt=""></div>
+  <div class="lbb"><button type="button" id="lbp" aria-label="Planșa anterioară">←</button><span class="m" id="lbk"></span><button type="button" id="lbz">Mărește</button><button type="button" id="lbnx" aria-label="Planșa următoare">→</button></div>
+</div>
+
 
 <section class="cg"><div class="w">
   <div class="hdg rv"><div class="m eb">Pentru cine lucrăm</div><h2>Două feluri de colaborare, același nivel de precizie</h2></div>
@@ -426,16 +453,6 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
   </div>
 </div></section>
 
-<section class="cg" id="proiecte"><div class="w">
-  <div class="hdg rv"><div class="m eb">Proiecte exemplu</div><h2>Concepte de case parter</h2><p>Randări demonstrative, nu proiecte verificate sau gata de construit. Orice proiect se adaptează terenului și cerințelor legale.</p></div>
-  <div class="bento rv">
-    <figure><img src="img/res-facade.webp" alt="Concept de casă parter, beton aparent și lemn" loading="lazy" width="772" height="420"><figcaption class="m">Randare demonstrativă</figcaption></figure>
-    <figure><img src="img/res-detail.webp" alt="Detaliu de fațadă cu lamele din lemn" loading="lazy" width="480" height="250"><figcaption class="m">Detaliu / Demonstrativ</figcaption></figure>
-    <figure class="dr"><svg viewBox="0 0 400 260" role="img" aria-label="Planșă tehnică demonstrativă cu plan, axonometrie și detaliu de armare"><use href="#il-sheet"/></svg><figcaption class="m">Planșă / Demonstrativ</figcaption></figure>
-  </div>
-  <div style="margin-top:30px"><a class="btn" href="#contact" data-svc="Proiect de casă">Vreau un proiect personalizat</a></div>
-</div></section>
-
 <section id="intrebari"><div class="w" style="max-width:900px">
   <div class="hdg rv"><div class="m eb">Întrebări frecvente</div><h2>Ce ne întreabă cel mai des</h2></div>
   <details><summary>Ce tipuri de planșe puteți desena?</summary><p>Planuri de fundații, cofraj și armare, secțiuni și detalii structurale, planuri de arhitectură, fațade și secțiuni, plus digitalizarea și actualizarea planșelor existente.</p></details>
@@ -471,7 +488,7 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
     </div>
     <div class="fct" id="fc"></div>
   </div>
-  <nav class="f2" aria-label="Meniu subsol"><a href="#servicii">Servicii</a><a href="#deviz">Devize</a><a href="#proces">Cum lucrăm</a><a href="#proiecte">Proiecte</a><a href="#de-ce">De ce HARDGRID</a><a href="#intrebari">Întrebări</a><a href="#contact">Contact</a></nav>
+  <nav class="f2" aria-label="Meniu subsol"><a href="#servicii">Servicii</a><a href="#portofoliu">Portofoliu</a><a href="#deviz">Devize</a><a href="#proces">Cum lucrăm</a><a href="#de-ce">De ce HARDGRID</a><a href="#intrebari">Întrebări</a><a href="#contact">Contact</a></nav>
   <div class="fbt">
     <span>© <span id="an"></span> HARDGRID. Toate drepturile rezervate.<span id="fl"></span></span>
     <span class="fl"><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC SAL</a><span id="legal" class="fl"></span><a href="#sus">Sus ↑</a></span>
@@ -514,6 +531,18 @@ f.addEventListener("submit",function(e){e.preventDefault();if(!f.checkValidity()
   window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt),"_blank","noopener");
   mm.textContent="Am deschis WhatsApp cu mesajul completat. Cererea ajunge la noi după ce apeși Trimite acolo.";return}
  mm.textContent="Nu avem încă o metodă de contact configurată. Te rugăm să ne contactezi altfel."});
+
+(function(){var L=$$("#pfg .pf"),lb=$("#lb"),cur=0,vis=[];
+function list(){vis=[].filter.call(L,function(b){return !b.parentNode.hidden})}
+$$(".pfl button").forEach(function(b){b.addEventListener("click",function(){$$(".pfl button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.dataset.f,n=0;[].forEach.call($$("#pfg li"),function(li){var s=f==="all"||li.dataset.c===f;li.hidden=!s;if(s)n++});$(".pfn .m").textContent=n+(n===1?" planșă afișată":" planșe afișate")})});
+function show(i){list();if(!vis.length)return;cur=(i+vis.length)%vis.length;var b=vis[cur],im=b.querySelector("img");$("#lbi").src=im.src;$("#lbi").alt=im.alt;$("#lbn").textContent=b.querySelector("b").textContent;$("#lbc").textContent=b.querySelector(".m").textContent;$("#lbk").textContent=(cur+1)+" / "+vis.length;$("#lbs").classList.remove("z");$("#lbz").textContent="Mărește";$("#lbs").scrollTo(0,0)}
+var last;function open(b){last=b;list();lb.hidden=false;document.body.classList.add("nolb");show(vis.indexOf(b));$("#lbx").focus()}
+function close(){lb.hidden=true;document.body.classList.remove("nolb");if(last)last.focus()}
+L.forEach(function(b){b.addEventListener("click",function(){open(b)})});
+function zoom(){var s=$("#lbs");s.classList.toggle("z");$("#lbz").textContent=s.classList.contains("z")?"Micșorează":"Mărește"}
+$("#lbx").onclick=close;$("#lbp").onclick=function(){show(cur-1)};$("#lbnx").onclick=function(){show(cur+1)};$("#lbz").onclick=zoom;$("#lbi").onclick=zoom;
+document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(cur-1);else if(e.key==="ArrowRight")show(cur+1)});
+})();
 </script>
 </body>
 </html>
