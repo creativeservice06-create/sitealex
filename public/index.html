@@ -387,7 +387,7 @@ body.nolb{overflow:hidden}
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Vizualizare planșă">
   <div class="lbt"><span class="m" id="lbc"></span><b id="lbn"></b><button type="button" id="lbx" aria-label="Închide">✕</button></div>
   <div class="lbs" id="lbs"><img id="lbi" alt=""></div>
-  <div class="lbb"><button type="button" id="lbp" aria-label="Planșa anterioară">←</button><span class="m" id="lbk"></span><button type="button" id="lbz">Mărește</button><button type="button" id="lbnx" aria-label="Planșa următoare">→</button></div>
+  <div class="lbb"><button type="button" id="lbp" aria-label="Planșa anterioară">←</button><span class="m" id="lbk"></span><button type="button" id="lbnx" aria-label="Planșa următoare">→</button></div>
 </div>
 
 
@@ -535,12 +535,12 @@ f.addEventListener("submit",function(e){e.preventDefault();if(!f.checkValidity()
 (function(){var L=$$("#pfg .pf"),lb=$("#lb"),cur=0,vis=[];
 function list(){vis=[].filter.call(L,function(b){return !b.parentNode.hidden})}
 $$(".pfl button").forEach(function(b){b.addEventListener("click",function(){$$(".pfl button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.dataset.f,n=0;[].forEach.call($$("#pfg li"),function(li){var s=f==="all"||li.dataset.c===f;li.hidden=!s;if(s)n++});$(".pfn .m").textContent=n+(n===1?" planșă afișată":" planșe afișate")})});
-function show(i){list();if(!vis.length)return;cur=(i+vis.length)%vis.length;var b=vis[cur],im=b.querySelector("img");$("#lbi").src=im.src;$("#lbi").alt=im.alt;$("#lbn").textContent=b.querySelector("b").textContent;$("#lbc").textContent=b.querySelector(".m").textContent;$("#lbk").textContent=(cur+1)+" / "+vis.length;$("#lbs").classList.remove("z");$("#lbz").textContent="Mărește";$("#lbs").scrollTo(0,0)}
+function show(i){list();if(!vis.length)return;cur=(i+vis.length)%vis.length;var b=vis[cur],im=b.querySelector("img");$("#lbi").src=im.src;$("#lbi").alt=im.alt;$("#lbn").textContent=b.querySelector("b").textContent;$("#lbc").textContent=b.querySelector(".m").textContent;$("#lbk").textContent=(cur+1)+" / "+vis.length;$("#lbs").classList.remove("z");$("#lbs").scrollTo(0,0)}
 var last;function open(b){last=b;list();lb.hidden=false;document.body.classList.add("nolb");show(vis.indexOf(b));$("#lbx").focus()}
 function close(){lb.hidden=true;document.body.classList.remove("nolb");if(last)last.focus()}
 L.forEach(function(b){b.addEventListener("click",function(){open(b)})});
-function zoom(){var s=$("#lbs");s.classList.toggle("z");$("#lbz").textContent=s.classList.contains("z")?"Micșorează":"Mărește"}
-$("#lbx").onclick=close;$("#lbp").onclick=function(){show(cur-1)};$("#lbnx").onclick=function(){show(cur+1)};$("#lbz").onclick=zoom;$("#lbi").onclick=zoom;
+function zoom(){$("#lbs").classList.toggle("z")}
+$("#lbx").onclick=close;$("#lbp").onclick=function(){show(cur-1)};$("#lbnx").onclick=function(){show(cur+1)};$("#lbi").onclick=zoom;
 document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(cur-1);else if(e.key==="ArrowRight")show(cur+1)});
 })();
 </script>
