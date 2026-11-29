@@ -486,7 +486,7 @@ var CONFIG={telefon:"0749 380 976",whatsapp:"40749380976",email:"",firma:"",cui:
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 $$("[data-tel]").forEach(function(e){e.href="tel:+"+CONFIG.whatsapp});$$("[data-tt]").forEach(function(e){e.textContent=CONFIG.telefon});
 $$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Bună ziua, aș dori o ofertă pentru un proiect.")});
-var c=[];if(CONFIG.telefon)c.push('<a href="tel:+'+CONFIG.whatsapp+'"><svg class="ic" width="18" height="18"><use href="#ph"/></svg>'+CONFIG.telefon+'</a>');if(CONFIG.whatsapp)c.push('<a href="https://wa.me/'+CONFIG.whatsapp+'" target="_blank" rel="noopener"><svg width="18" height="18" style="fill:currentColor"><use href="#wa"/></svg>WhatsApp</a>');if(CONFIG.email)c.push('<a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>');
+var c=[];if(CONFIG.email)c.push('<a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>');
 $("#fc").innerHTML=c.join("");
 var fl=[CONFIG.firma,CONFIG.cui?"CUI "+CONFIG.cui:"",CONFIG.adresa].filter(Boolean).join(" · ");if(fl)$("#fl").textContent=" · "+fl;
 $("#legal").innerHTML=[["confidentialitate","Politica de confidențialitate"],["termeni","Termeni și condiții"],["cookies","Politica de cookies"]].filter(function(x){return CONFIG.legal[x[0]]}).map(function(x){return '<a href="'+CONFIG.legal[x[0]]+'">'+x[1]+'</a>'}).join("");
