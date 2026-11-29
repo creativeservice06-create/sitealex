@@ -1,53 +1,358 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test deploy – sitealex</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      text-align: center;
-      padding: 24px;
-    }
-    .card {
-      max-width: 480px;
-      padding: 40px 32px;
-      border-radius: 16px;
-      background: #1e293b;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #16a34a;
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-    h1 { font-size: 28px; margin-bottom: 12px; }
-    p { color: #94a3b8; line-height: 1.5; }
-    #time { margin-top: 20px; font-variant-numeric: tabular-nums; color: #38bdf8; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HARDGRID | Proiecte de case, desenare AutoCAD și devize pentru construcții – Brașov</title>
+<meta name="description" content="Arhitectură și rezistență pentru case, desenare tehnică AutoCAD, digitalizare CAD, extrase de cantități și devize pentru construcții. Suport pentru proiectanți și beneficiari, din Brașov.">
+<meta name="theme-color" content="#14171A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="HARDGRID">
+<meta property="og:title" content="HARDGRID | Proiecte de case, desenare AutoCAD și devize">
+<meta property="og:description" content="Studio tehnic din Brașov: arhitectură și rezistență pentru case, desenare AutoCAD, cantități și devize.">
+<meta property="og:image" content="img/hero-pan.webp">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/hero-pan.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"HARDGRID","description":"Studio tehnic de proiectare: arhitectură și rezistență pentru case, desenare AutoCAD, digitalizare CAD, extrase de cantități și devize pentru construcții.","telephone":"+40749380976","areaServed":{"@type":"City","name":"Brașov"},"knowsAbout":["Proiecte de case","Proiecte de rezistență","Desenare AutoCAD","Digitalizare CAD","Devize și cantități pentru construcții"]}
+</script>
+<script>document.documentElement.className+=" js"</script>
+<style>
+:root{
+  --k:#14171A;--k2:#1B2024;--line:#2C3338;
+  --iv:#F4F2EC;--pn:#EAE7DF;--cg:#CFCBC2;--mut:#596068;--st:#3A4047;
+  --or:#F47721;--ot:#B04D08;--wa:#1f8a4f;
+  --r:6px;--sh:0 14px 34px rgba(20,23,26,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--iv);color:var(--k);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.7rem)}h3{font-size:1.14rem;letter-spacing:-.01em}
+p{margin:0 0 1em}a{color:inherit}img,svg{display:block;max-width:100%}
+.m{font:500 .72rem/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.eb{color:var(--ot)}.dk .eb,.hero .eb{color:var(--or)}
+.w{max-width:1200px;margin:0 auto;padding:0 22px}
+section{padding:clamp(56px,8vw,104px) 0}
+.dk{background:var(--k);color:var(--iv)}.cg{background:var(--pn)}
+.hdg{max-width:700px;margin-bottom:clamp(30px,4.4vw,52px)}.hdg h2{margin:12px 0 14px}.hdg p{color:var(--mut);margin:0;font-size:1.05rem}.dk .hdg p{color:var(--cg)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--or);color:var(--k);padding:15px 26px;font:700 1rem/1 Inter,sans-serif;text-decoration:none;border:2px solid var(--or);border-radius:var(--r);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(244,119,33,.28)}
+.btn.o{background:none;color:inherit;border-color:currentColor}.btn.o:hover{box-shadow:none;background:rgba(127,127,127,.12)}
+.btn svg{width:20px;height:20px;flex:none}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.js .rv.in{opacity:1;transform:none}
+/* antet */
+.hd{position:fixed;top:0;left:0;right:0;z-index:70;color:var(--iv);transition:background .3s,box-shadow .3s}
+.hd.s,.hd.o{background:rgba(20,23,26,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.hd .w{display:flex;align-items:center;height:78px;gap:24px}
+.lg{display:flex;align-items:center;gap:11px;text-decoration:none}.lg svg{width:42px;height:42px;color:var(--iv)}
+.lg b{display:block;font:700 1.45rem/1 "Space Grotesk",sans-serif;letter-spacing:.04em}.lg b i{display:inline-block;width:.2em;height:.2em;background:var(--or);margin-left:.07em}
+.lg small{display:block;font:500 .56rem "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cg);margin-top:4px}
+.mn{display:flex;gap:28px;margin:0 auto}.mn a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--cg);transition:color .2s}.mn a:hover{color:var(--or)}.mc{display:none}
+.tel{display:flex;gap:9px;align-items:center;border:2px solid var(--or);border-radius:var(--r);padding:9px 17px;font-weight:700;font-size:.95rem;text-decoration:none;transition:background .2s,color .2s}.tel:hover{background:var(--or);color:var(--k)}.tel svg{width:18px;height:18px}
+.bg{display:none;width:46px;height:46px;background:none;border:1px solid #4b555c;border-radius:var(--r);color:inherit;cursor:pointer;position:relative;margin-left:auto}
+.bg span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:.3s}.bg span:nth-child(1){top:16px}.bg span:nth-child(2){top:22px}.bg span:nth-child(3){top:28px}
+.bg.x span:nth-child(1){top:22px;transform:rotate(45deg)}.bg.x span:nth-child(2){opacity:0}.bg.x span:nth-child(3){top:22px;transform:rotate(-45deg)}
+@media(max-width:1020px){.mn{position:fixed;inset:0;background:var(--k);display:none;flex-direction:column;justify-content:center;padding:90px 28px 28px;gap:16px;z-index:-1}.mn.open{display:flex}.mn a{font:700 1.9rem "Space Grotesk",sans-serif;color:var(--iv)}.mc{display:flex;flex-direction:column;gap:10px;margin-top:18px}.mc a{font:700 1rem Inter,sans-serif;color:inherit}.mc .btn{color:var(--k)}.mc .btn.o{color:var(--iv)}.bg{display:block}.tel{display:none}.hd .w{height:68px}.lg b{font-size:1.28rem}.lg svg{width:36px;height:36px}}
+/* hero */
+.hero{position:relative;background:var(--k);color:var(--iv);padding:128px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(#000 30%,transparent 92%);mask-image:linear-gradient(#000 30%,transparent 92%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-10%;top:-30%;width:60%;height:90%;background:radial-gradient(closest-side,rgba(244,119,33,.14),transparent);pointer-events:none}
+.hero .w{position:relative;z-index:1}
+.ht{max-width:1000px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);margin:16px 0 22px;line-height:1.05}.hero h1 span{color:var(--or)}
+.hero .lead{color:var(--cg);font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:60ch;margin:0}
+.dr{display:grid;gap:12px;margin-top:32px;max-width:760px}@media(min-width:640px){.dr{grid-template-columns:1fr 1fr}}
+.door{display:flex;align-items:center;gap:14px;padding:17px 20px;text-decoration:none;border-radius:var(--r);border:2px solid var(--or);transition:transform .2s,box-shadow .2s,background .2s}
+.door.a{background:var(--or);color:var(--k)}.door.b{color:var(--iv)}.door.b:hover{background:rgba(255,255,255,.06)}.door:hover{transform:translateY(-2px)}.door.a:hover{box-shadow:0 10px 22px rgba(244,119,33,.3)}
+.door b{display:block;font:700 1.02rem/1.25 Inter,sans-serif}.door small{display:block;font-size:.84rem;opacity:.85;margin-top:3px;line-height:1.4}.door svg{width:26px;height:26px;flex:none;margin-left:auto}
+.wl{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:var(--cg);font-size:.95rem;text-decoration:none}.wl:hover{color:#fff}.wl svg{width:20px;height:20px;fill:#3fbf78}
+.pano{position:relative;margin-top:54px;border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:#0e1113}
+.pano img{width:100%;height:auto;aspect-ratio:1672/623;object-fit:cover;object-position:76% 50%}
+@media(max-width:700px){.pano img{aspect-ratio:16/11}}
+.pano i{position:absolute;width:30px;height:30px;border:3px solid var(--or)}.pano i:nth-of-type(1){top:12px;left:12px;border-right:0;border-bottom:0}.pano i:nth-of-type(2){top:12px;right:12px;border-left:0;border-bottom:0}
+.pano span{position:absolute;right:16px;bottom:14px;background:rgba(20,23,26,.85);color:var(--iv);padding:5px 12px;border-radius:3px}
+.facts{display:grid;grid-template-columns:1fr 1fr;background:var(--k2);border:1px solid var(--line);border-top:0}@media(min-width:900px){.facts{grid-template-columns:repeat(4,1fr)}}
+.facts div{padding:20px 22px;border-top:1px solid var(--line);border-left:1px solid var(--line);font-size:.9rem;color:var(--cg);line-height:1.4}
+.facts div:nth-child(-n+2){border-top:0}.facts div:nth-child(odd){border-left:0}
+@media(min-width:900px){.facts div{border-top:0}.facts div:nth-child(odd){border-left:1px solid var(--line)}.facts div:first-child{border-left:0}}
+.facts b{display:block;color:var(--iv);font:700 1rem "Space Grotesk",sans-serif;margin-bottom:3px}.facts b::before{content:"";display:inline-block;width:8px;height:8px;background:var(--or);margin-right:9px}
+/* servicii */
+.sg{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.sv{background:#fff;border:1px solid var(--cg);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sv:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--k)}
+.sv-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.ico{width:54px;height:54px;padding:12px;background:var(--k);color:var(--or);border-radius:var(--r)}
+.sv-h .m{color:var(--mut)}
+.sv p{font-size:.95rem;color:var(--mut);margin:8px 0 14px}
+.sv ul{list-style:none;margin:0 0 20px;padding:0;font-size:.92rem}.sv li{padding:5px 0 5px 22px;position:relative}.sv li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;background:var(--or)}
+.sv a{margin-top:auto;font-weight:700;text-decoration:none;color:var(--k);display:inline-flex;gap:8px;align-items:center}.sv a::after{content:"→";color:var(--ot);transition:transform .2s}.sv a:hover::after{transform:translateX(4px)}
+.note{font-size:.88rem;color:var(--mut);margin:26px 0 0;max-width:74ch}
+/* pentru cine */
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.pn{padding:clamp(26px,4vw,44px);border-radius:var(--r)}.pn.a{background:var(--k);color:var(--iv)}.pn.b{background:var(--iv);border:2px solid var(--k)}
+.pn h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:12px 0 14px}.pn>p{max-width:50ch}.pn.a>p{color:var(--cg)}.pn.b>p{color:var(--st)}
+.pn ul{list-style:none;margin:20px 0 28px;padding:0}.pn li{padding:10px 0 10px 32px;position:relative;border-top:1px solid rgba(127,127,127,.3)}.pn li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:700}
+.pn.b li::before{color:var(--ot)}
+/* deviz */
+.dv{display:grid;gap:44px;align-items:center}@media(min-width:900px){.dv{grid-template-columns:1fr 1fr;gap:64px}}
+.ck{list-style:none;padding:0;margin:22px 0 30px}.ck li{padding:8px 0 8px 32px;position:relative;color:var(--cg)}.ck li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:700}
+.sheet{background:var(--iv);color:var(--k);border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;background:#2a7a4b;color:#fff;padding:11px 16px}
+.sheet table{width:100%;border-collapse:collapse;font-size:.9rem}
+.sheet th{font:500 .7rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:left;padding:12px 16px;background:var(--pn);border-bottom:1px solid var(--cg)}
+.sheet td{padding:13px 16px;border-bottom:1px solid var(--cg);vertical-align:middle}
+.sheet td:first-child{font-weight:600;width:32%}
+.bar{height:10px;background:var(--pn);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or)}
+.sheet tfoot td{font:700 .9rem "Space Grotesk",sans-serif;background:var(--k);color:var(--iv);border:0}
+.sheet-n{padding:10px 16px;font-size:.78rem;color:var(--mut);background:var(--pn)}
+/* livrabile / de ce */
+.g3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tile{background:#fff;border:1px solid var(--cg);border-radius:var(--r);padding:26px;transition:transform .25s,box-shadow .25s}.tile:hover{transform:translateY(-3px);box-shadow:var(--sh)}.tile p{font-size:.94rem;color:var(--mut);margin:8px 0 0}
+.bd{display:inline-block;background:var(--k);color:var(--iv);padding:4px 11px;margin-bottom:14px;border-radius:3px}
+.why .tile{background:none;border:0;border-top:3px solid var(--k);border-radius:0;padding:18px 0 0}.why .tile:hover{transform:none;box-shadow:none}.why .tile b{color:var(--ot);font:700 .9rem "IBM Plex Mono",monospace}
+/* pași */
+.stp{display:grid;gap:30px 34px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));counter-reset:s}
+.stp div{counter-increment:s;position:relative;padding:0 0 0 62px}
+.stp div::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:var(--r);background:var(--k);color:var(--or);font:700 1rem "IBM Plex Mono",monospace;display:grid;place-items:center}
+.stp p{margin:6px 0 0;font-size:.94rem;color:var(--st)}
+/* galerie */
+.bento{display:grid;gap:14px;grid-template-columns:1fr}
+.bento figure{margin:0;position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/3;background:var(--k)}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}.bento figure:hover img{transform:scale(1.05)}
+.bento figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,23,26,.88);color:var(--iv);padding:5px 12px;border-radius:3px}
+@media(min-width:760px){.bento{grid-template-columns:1.4fr 1fr;grid-template-rows:270px 270px}.bento figure{aspect-ratio:auto}.bento figure:first-child{grid-row:1/3}}
+/* faq */
+details{border-top:1px solid var(--cg);padding:20px 0}details:last-of-type{border-bottom:1px solid var(--cg)}
+summary{font:700 1.08rem "Space Grotesk",sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--ot);font-size:1.5rem;line-height:1;flex:none}details[open] summary::after{content:"–"}details p{margin:12px 0 0;color:var(--mut);max-width:72ch}
+/* contact */
+.fb{display:grid;gap:44px}@media(min-width:900px){.fb{grid-template-columns:.85fr 1.15fr;align-items:start;gap:64px}}
+.nx{list-style:none;padding:0;margin:28px 0 0;counter-reset:q}.nx li{counter-increment:q;padding:10px 0 10px 46px;position:relative;color:var(--cg)}.nx li::before{content:counter(q);position:absolute;left:0;top:8px;width:30px;height:30px;border:2px solid var(--or);color:var(--or);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.cl{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fc{background:#fff;color:var(--k);padding:clamp(22px,4vw,36px);border-radius:var(--r)}
+.f2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+label{font-weight:600;font-size:.88rem}input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px;font:inherit;font-size:16px;border:1px solid var(--cg);border-radius:var(--r);background:var(--iv);color:var(--k)}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--or);box-shadow:0 0 0 3px rgba(244,119,33,.2)}textarea{min-height:120px;resize:vertical}
+.chk{display:flex;gap:10px;font-weight:400;margin:12px 0}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
+.btn.f{width:100%;margin-top:8px}#msg{font-weight:600;margin-top:14px;min-height:1.5em;font-size:.94rem}
+footer{background:var(--k);color:var(--cg);padding:60px 0 0;font-size:.92rem;padding-bottom:96px}
+.fg{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.fg a{display:block;text-decoration:none;color:var(--iv);margin-bottom:7px}.fg a:hover{color:var(--or)}
+.fbt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:38px;padding:18px 0}
+/* bară fixă mobil + WhatsApp */
+.dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;padding:6px;background:rgba(20,23,26,.97);border:1px solid #3d4448;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.4);transition:transform .35s}
+.dock.off{transform:translateY(140%)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:8px;text-decoration:none;color:var(--iv);font:600 .74rem Inter,sans-serif}.dock svg{width:22px;height:22px}
+.dock .u{background:var(--wa);color:#fff}.dock .u svg{fill:#fff}.dock .c{background:var(--or);color:var(--k)}
+.wa{display:none;position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.32);transition:transform .2s}.wa:hover{transform:scale(1.06)}.wa svg{width:30px;height:30px;fill:#fff}
+@media(min-width:1021px){.dock{display:none}.wa{display:grid}footer{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Deploy OK</span>
-    <h1>Site-ul funcționează 🎉</h1>
-    <p>Dacă vezi pagina asta, conexiunea GitHub → Cloudflare face deploy corect.</p>
-    <p id="time"></p>
-  </main>
-  <script>
-    const el = document.getElementById("time");
-    const tick = () => { el.textContent = new Date().toLocaleString("ro-RO"); };
-    tick();
-    setInterval(tick, 1000);
-  </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="sy" viewBox="0 0 64 64"><path d="M8 14 22 6v52L8 50z" fill="currentColor"/><path d="M42 6l14 8v36l-14 8z" fill="currentColor"/><path d="M22 27h20v10H22z" fill="currentColor"/><path d="M26 12h4v12h-4z" fill="#F47721"/><path d="M34 40h4v14h-4z" fill="#F47721"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 4.9 18.7L22 22l-1.3-5A10 10 0 0 0 12 2zm4.600 13.600c-.2.600-1.200 1.100-1.700 1.200-.5.100-1.100.100-3-.7-2.500-1-4.100-3.600-4.300-3.800-.1-.2-1-1.400-1-2.600s.6-1.900.9-2.100c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .5l-.4.600c-.2.200-.3.400-.1.600.2.300.7 1.200 1.600 1.900 1.100.9 2 1.200 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.2.400-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.200.1.700-.1 1.400z"/></symbol>
+<symbol id="ph" viewBox="0 0 24 24"><path class="ic" d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="dc" viewBox="0 0 24 24"><path class="ic" d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+<symbol id="ar" viewBox="0 0 24 24"><path class="ic" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="ic-casa" viewBox="0 0 24 24"><path class="ic" d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="ic-rez" viewBox="0 0 24 24"><path class="ic" d="M4 4h16M4 20h16M8 4v16M16 4v16M8 9h8M8 15h8"/></symbol>
+<symbol id="ic-cad" viewBox="0 0 24 24"><path class="ic" d="M3 17 17 3l4 4L7 21H3zM13 7l4 4M10 10l2 2"/></symbol>
+<symbol id="ic-dig" viewBox="0 0 24 24"><path class="ic" d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
+<symbol id="ic-dev" viewBox="0 0 24 24"><path class="ic" d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></symbol>
+<symbol id="ic-set" viewBox="0 0 24 24"><path class="ic" d="M8 3h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 3v5h5M9 13h6M9 17h6"/></symbol>
+</svg>
+
+<header class="hd" id="hd"><div class="w">
+  <a class="lg" href="#sus" aria-label="HARDGRID, acasă"><svg><use href="#sy"/></svg><span><b>HARDGRID<i></i></b><small>Studio tehnic de proiectare</small></span></a>
+  <nav class="mn" id="mn" aria-label="Meniu principal"><a href="#sus">Acasă</a><a href="#servicii">Servicii</a><a href="#deviz">Devize</a><a href="#proces">Cum lucrăm</a><a href="#proiecte">Proiecte</a><a href="#intrebari">Întrebări</a><a href="#contact">Contact</a>
+    <div class="mc"><a class="btn" href="#contact">Solicită o ofertă</a><a class="btn o" data-wa target="_blank" rel="noopener">WhatsApp</a></div></nav>
+  <a class="tel" data-tel><svg class="ic"><use href="#ph"/></svg><span data-tt>Sună</span></a>
+  <button class="bg" id="bg" aria-label="Deschide meniul" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+
+<main>
+<div class="hero" id="sus"><div class="w">
+  <div class="ht">
+    <div class="m eb">Studio tehnic independent / Brașov</div>
+    <h1>Proiecte de case și desene tehnice <span>pentru construcții.</span></h1>
+    <p class="lead">Facem arhitectură și rezistență pentru casa ta și desenăm în AutoCAD pentru proiectanți. Primești planșe clare, cantități și devize, gândite pentru execuție.</p>
+    <div class="dr">
+      <a class="door a" href="#beneficiari"><span><b>Vreau să construiesc o casă</b><small>Arhitectură și rezistență într-un singur proiect</small></span><svg><use href="#ar"/></svg></a>
+      <a class="door b" href="#profesionisti"><span><b>Sunt proiectant sau constructor</b><small>Desenare AutoCAD și suport pe structură</small></span><svg><use href="#ar"/></svg></a>
+    </div>
+    <a class="wl" data-wa target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Sau scrie-ne direct pe WhatsApp</a>
+  </div>
+  <div class="pano"><img src="img/hero-pan.webp" alt="Casă modernă: o parte desen tehnic, o parte construcție finalizată" width="1672" height="623" fetchpriority="high"><i></i><i></i><span class="m">Randare demonstrativă</span></div>
+  <div class="facts">
+    <div><b>Experiență din execuție</b>Desene gândite pentru șantier</div>
+    <div><b>Confidențialitate</b>NDA la cerere</div>
+    <div><b>DWG · PDF · XLSX</b>Formatele pe care le folosești</div>
+    <div><b>Ofertă scrisă</b>Preț și termen înainte de start</div>
+  </div>
+</div></div>
+
+<section id="servicii"><div class="w">
+  <div class="hdg rv"><div class="m eb">Ce facem</div><h2>Tot ce ține de documentația tehnică a unei construcții</h2><p>De la schiță la planșă, de la planșă la cantități și costuri. Alege serviciul de care ai nevoie.</p></div>
+  <div class="sg">
+    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-casa"/></svg><span class="m">01</span></div><h3>Proiecte de case</h3><p>Arhitectură și rezistență coordonate, pentru o casă pe care o poți construi.</p><ul><li>Planuri, fațade și secțiuni</li><li>Calcul structural</li><li>Planșe de rezistență</li></ul><a href="#contact" data-svc="Proiect de casă">Cere o ofertă</a></article>
+    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-rez"/></svg><span class="m">02</span></div><h3>Proiect de rezistență</h3><p>Pentru beneficiari și arhitecți care au deja planurile.</p><ul><li>Fundații, planșee, grinzi, stâlpi</li><li>Planuri de cofraj și armare</li><li>Detalii constructive</li></ul><a href="#contact" data-svc="Proiect de rezistență">Cere o ofertă</a></article>
+    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-cad"/></svg><span class="m">03</span></div><h3>Desenare AutoCAD</h3><p>Redactăm planșele după schițele și calculele tale.</p><ul><li>Desen structural și arhitectural</li><li>Modificări în planșe existente</li><li>Predare în DWG și PDF</li></ul><a href="#contact" data-svc="Desenare AutoCAD">Cere o ofertă</a></article>
+    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-dig"/></svg><span class="m">04</span></div><h3>Digitalizare CAD</h3><p>Transformăm hârtia și PDF-ul în desen editabil.</p><ul><li>PDF și scanări în DWG</li><li>Schițe redesenate vectorial</li><li>Fișiere CAD organizate pe layere</li></ul><a href="#contact" data-svc="Digitalizare CAD">Cere o ofertă</a></article>
+    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-dev"/></svg><span class="m">05</span></div><h3>Devize 360° și cantități</h3><p>Știi ce costă construcția înainte să înceapă.</p><ul><li>Extrase de armătură, beton, cofraj</li><li>Cantități de zidărie și finisaje</li><li>Deviz pe categorii, în Excel</li></ul><a href="#contact" data-svc="Devize și cantități">Cere o ofertă</a></article>
+    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-set"/></svg><span class="m">06</span></div><h3>Documentații tehnice</h3><p>Seturi de planșe ordonate, gata de predat.</p><ul><li>Organizarea și actualizarea planșelor</li><li>Integrarea observațiilor primite</li><li>Pregătirea formatelor de predare</li></ul><a href="#contact" data-svc="Documentație tehnică">Cere o ofertă</a></article>
+  </div>
+  <p class="note">Oferim și consultanță tehnică pentru situații apărute pe șantier, în Brașov și în împrejurimi.</p>
+</div></section>
+
+<section class="cg"><div class="w">
+  <div class="hdg rv"><div class="m eb">Pentru cine lucrăm</div><h2>Două feluri de colaborare, același nivel de precizie</h2></div>
+  <div class="two">
+    <div class="pn a rv" id="beneficiari"><div class="m eb">Pentru beneficiari</div><h2>Vrei să construiești o casă</h2><p>Nu trebuie să cauți separat arhitect și inginer. Lucrăm planurile și structura împreună, ca să nu apară surprize în execuție.</p>
+      <ul><li>Arhitectură și rezistență într-un singur proiect</li><li>Ajutor la pregătirea documentației pentru autorizare</li><li>Listă de cantități și deviz pentru construcție</li><li>Fiecare cerere este analizată individual</li></ul><a class="btn" href="#contact" data-svc="Proiect de casă">Cer o ofertă pentru casa mea</a></div>
+    <div class="pn b rv" id="profesionisti"><div class="m eb">Pentru profesioniști</div><h2>Ești proiectant sau constructor</h2><p>Preluăm desenarea și redactarea când ai prea mult de lucru. Tu păstrezi soluțiile și relația cu clientul.</p>
+      <ul><li>Desenare structurală și arhitecturală în AutoCAD</li><li>Digitalizare, extrase de cantități, devize</li><li>Colaborare punctuală, pe proiect sau recurentă</li><li>Livrare sub marca ta și acord de confidențialitate (NDA)</li></ul><a class="btn" href="#contact" data-svc="Colaborare profesionist">Propun o colaborare</a></div>
+  </div>
+  <p class="note">Serviciile de desenare și redactare nu transferă către HARDGRID responsabilitatea profesională asupra soluțiilor de proiectare ale clientului.</p>
+</div></section>
+
+<section class="dk" id="deviz"><div class="w dv">
+  <div class="rv"><div class="m eb">Devize 360°</div><h2 style="margin:14px 0 18px">De la planșe la costuri, într-un singur loc.</h2>
+    <p style="color:var(--cg)">Pornim din documentația ta, calculăm cantitățile și le transformăm în deviz pe categorii de lucrări. Vezi din timp cât costă construcția și ce materiale îți trebuie.</p>
+    <ul class="ck"><li>Cantități de beton, armătură, cofraj și zidărie</li><li>Deviz pe categorii: structură, închideri, finisaje, instalații</li><li>Tabele în Excel, ușor de modificat și de transmis constructorului</li></ul>
+    <a class="btn" href="#contact" data-svc="Devize și cantități">Cer un deviz</a></div>
+  <div class="sheet rv" role="img" aria-label="Exemplu ilustrativ de deviz pe categorii de lucrări">
+    <div class="sheet-h"><span class="m">deviz.xlsx</span><span class="m">Ilustrație</span></div>
+    <table><thead><tr><th>Categorie</th><th>Pondere</th></tr></thead><tbody>
+      <tr><td>Structură</td><td><div class="bar"><i style="width:78%"></i></div></td></tr>
+      <tr><td>Zidărie</td><td><div class="bar"><i style="width:46%"></i></div></td></tr>
+      <tr><td>Finisaje</td><td><div class="bar"><i style="width:62%"></i></div></td></tr>
+      <tr><td>Instalații</td><td><div class="bar"><i style="width:38%"></i></div></td></tr>
+    </tbody><tfoot><tr><td>TOTAL</td><td>Cantități + costuri pe categorii</td></tr></tfoot></table>
+    <div class="sheet-n">Ilustrație orientativă, fără valori reale.</div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="hdg rv"><div class="m eb">Ce primești</div><h2>Livrabile clare, în formatele pe care le folosești</h2></div>
+  <div class="g3">
+    <div class="tile rv"><span class="bd m">DWG / PDF</span><h3>Planșe tehnice</h3><p>Planuri, secțiuni și detalii, redactate după template-ul și standardele tale.</p></div>
+    <div class="tile rv"><span class="bd m">PDF</span><h3>Memoriu și calcul</h3><p>Pentru proiectele de rezistență, calculul structural și descrierea soluției.</p></div>
+    <div class="tile rv"><span class="bd m">XLSX</span><h3>Cantități și devize</h3><p>Extrase și centralizatoare pe categorii, gata de folosit în ofertare.</p></div>
+    <div class="tile rv"><span class="bd m">Revizii</span><h3>Corecturi incluse</h3><p>Integrăm observațiile tale și ale verificatorului. Numărul de revizii se stabilește în ofertă.</p></div>
+  </div>
+</div></section>
+
+<section class="cg" id="proces"><div class="w">
+  <div class="hdg rv"><div class="m eb">Cum lucrăm</div><h2>Un proces simplu, fără surprize</h2><p>Știi de la început prețul, termenul și ce primești.</p></div>
+  <div class="stp">
+    <div class="rv"><h3>Ne spui ce ai nevoie</h3><p>Trimiți planuri, schițe, calcule sau cerințele pentru casa ta.</p></div>
+    <div class="rv"><h3>Analizăm cererea</h3><p>Verificăm volumul de lucru și ce informații mai lipsesc.</p></div>
+    <div class="rv"><h3>Primești oferta</h3><p>Preț, termen și livrabile, stabilite înainte de a începe.</p></div>
+    <div class="rv"><h3>Lucrăm documentația</h3><p>Redactăm după indicațiile și template-ul tău.</p></div>
+    <div class="rv"><h3>Verifici și revizuim</h3><p>Aplicăm corecturile până ajungem la varianta convenită.</p></div>
+    <div class="rv"><h3>Predăm fișierele</h3><p>Documentația finală, în formatele stabilite.</p></div>
+  </div>
+</div></section>
+
+<section class="why"><div class="w">
+  <div class="hdg rv"><div class="m eb">De ce HARDGRID</div><h2>Desenăm știind cum se construiește</h2><p>Studioul a fost înființat de un inginer constructor cu experiență practică în execuție. Se vede în claritatea desenelor și în soluțiile care se pot executa.</p></div>
+  <div class="g3">
+    <div class="tile rv"><b>01</b><h3 style="margin-top:8px">Experiență din șantier</h3><p>Știm cum se toarnă, se armează și se montează, deci detaliile sunt gândite pentru execuție.</p></div>
+    <div class="tile rv"><b>02</b><h3 style="margin-top:8px">Lucrăm după standardele tale</h3><p>Template-uri DWG, organizarea layerelor, stiluri de cotare și cerințe de prezentare.</p></div>
+    <div class="tile rv"><b>03</b><h3 style="margin-top:8px">Confidențialitate</h3><p>Documentația ta rămâne a ta. Semnăm NDA la cerere și livrăm sub marca ta.</p></div>
+    <div class="tile rv"><b>04</b><h3 style="margin-top:8px">Preț și termen clare</h3><p>Oferta scrisă înainte de start, în funcție de complexitate, volum și termen.</p></div>
+    <div class="tile rv"><b>05</b><h3 style="margin-top:8px">Flexibilitate</h3><p>De la o singură planșă la colaborare lunară, fără să-ți mărești echipa.</p></div>
+    <div class="tile rv"><b>06</b><h3 style="margin-top:8px">Comunicare directă</h3><p>Discuți direct cu cel care desenează, fără intermediari.</p></div>
+  </div>
+</div></section>
+
+<section class="cg" id="proiecte"><div class="w">
+  <div class="hdg rv"><div class="m eb">Proiecte exemplu</div><h2>Concepte de case parter</h2><p>Randări demonstrative, nu proiecte verificate sau gata de construit. Orice proiect se adaptează terenului și cerințelor legale.</p></div>
+  <div class="bento rv">
+    <figure><img src="img/res-facade.webp" alt="Concept de casă parter, beton aparent și lemn" loading="lazy" width="772" height="420"><figcaption class="m">Randare demonstrativă</figcaption></figure>
+    <figure><img src="img/res-detail.webp" alt="Detaliu de fațadă cu lamele din lemn" loading="lazy" width="480" height="250"><figcaption class="m">Detaliu / Demonstrativ</figcaption></figure>
+    <figure><img src="img/res-garden.webp" alt="Casă modernă cu grădină" loading="lazy" width="832" height="321"><figcaption class="m">Grădină / Demonstrativ</figcaption></figure>
+  </div>
+  <div style="margin-top:30px"><a class="btn" href="#contact" data-svc="Proiect de casă">Vreau un proiect personalizat</a></div>
+</div></section>
+
+<section id="intrebari"><div class="w" style="max-width:900px">
+  <div class="hdg rv"><div class="m eb">Întrebări frecvente</div><h2>Ce ne întreabă cel mai des</h2></div>
+  <details><summary>Ce tipuri de planșe puteți desena?</summary><p>Planuri de fundații, cofraj și armare, secțiuni și detalii structurale, planuri de arhitectură, fațade și secțiuni, plus digitalizarea și actualizarea planșelor existente.</p></details>
+  <details><summary>Pot trimite doar schițe sau PDF-uri?</summary><p>Da. Putem lucra pornind de la schițe, calcule, planuri scanate sau PDF-uri. Te ajutăm să vezi ce informații mai lipsesc înainte de ofertă.</p></details>
+  <details><summary>Lucrați după template-ul nostru AutoCAD?</summary><p>Da. Respectăm template-ul DWG, organizarea layerelor, stilurile de cotare și cerințele de prezentare ale biroului tău.</p></details>
+  <details><summary>Cum se stabilește prețul și termenul?</summary><p>În funcție de complexitate, volum de lucru și termenul dorit. Primești oferta înainte de începerea lucrului, iar prețul și termenul sunt cele convenite în ea.</p></details>
+  <details><summary>Documentația mea rămâne confidențială?</summary><p>Da. Documentațiile sunt tratate confidențial, iar la cerere semnăm un acord de confidențialitate (NDA) înainte să ne trimiți fișierele.</p></details>
+  <details><summary>Cine răspunde pentru soluțiile de proiectare?</summary><p>Proiectantul responsabil. Noi redactăm documentația conform indicațiilor primite, iar responsabilitatea profesională asupra soluțiilor rămâne a clientului.</p></details>
+  <details><summary>Ce documente îmi trebuie pentru o casă?</summary><p>De obicei certificatul de urbanism, extrasul de carte funciară și studiul geotehnic. Te ajutăm să afli exact ce ai nevoie pentru terenul tău.</p></details>
+  <details><summary>Colaborăm doar punctual sau și recurent?</summary><p>Ambele. Putem lucra la o planșă, la un proiect întreg sau pe termen lung, pentru birourile care au nevoie periodic de suport.</p></details>
+</div></section>
+
+<section class="dk" id="contact"><div class="w fb">
+  <div class="rv"><div class="m eb">Solicită o ofertă</div><h2 style="margin:14px 0 16px">Spune-ne la ce lucrezi.</h2><p style="color:var(--cg)">Completează formularul. Cu cât ne dai mai multe detalii, cu atât oferta este mai exactă.</p>
+    <ul class="nx"><li>Analizăm cererea ta</li><li>Îți trimitem oferta cu preț și termen</li><li>Începem după ce confirmi</li></ul>
+    <div class="cl"><a class="btn o" data-tel><svg class="ic"><use href="#ph"/></svg><span data-tt>Sună</span></a><a class="btn o" data-wa target="_blank" rel="noopener"><svg style="fill:currentColor"><use href="#wa"/></svg>WhatsApp</a></div></div>
+  <form class="fc rv" id="f" novalidate>
+    <div class="f2"><label>Nume și prenume *<input name="nume" required autocomplete="name"></label><label>Telefon *<input name="tel" type="tel" required autocomplete="tel"></label></div>
+    <div class="f2"><label>E-mail<input name="email" type="email" autocomplete="email"></label><label>Serviciu *<select name="serviciu" id="sv"><option>Proiect de casă</option><option>Proiect de rezistență</option><option>Desenare AutoCAD</option><option>Digitalizare CAD</option><option>Devize și cantități</option><option>Documentație tehnică</option><option>Colaborare profesionist</option></select></label></div>
+    <label>Detalii despre proiect *<textarea name="mesaj" required placeholder="Locație, suprafață, număr de planșe, termen dorit"></textarea></label>
+    <label class="chk"><input type="checkbox" name="nda">Doresc un acord de confidențialitate (NDA) înainte să trimit documentația.</label>
+    <label class="chk"><input type="checkbox" name="gdpr" required>Sunt de acord ca datele mele să fie folosite pentru a primi un răspuns.</label>
+    <button class="btn f" type="submit">Trimite cererea</button><div id="msg" role="status"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><div class="lg" style="margin-bottom:14px"><svg><use href="#sy"/></svg><span><b>HARDGRID<i></i></b><small>Studio tehnic de proiectare</small></span></div><p>Precizie în fiecare linie.</p></div>
+    <div><div class="m eb" style="margin-bottom:12px">Linkuri utile</div><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC SAL</a><a href="#">Politica de confidențialitate</a><a href="#">Termeni și condiții</a><a href="#">Politica de cookies</a></div>
+    <div><div class="m eb" style="margin-bottom:12px">Contact</div><span id="fc"></span><p id="fl" style="margin-top:8px"></p></div>
+  </div>
+  <div class="fbt m"><span>© <span id="an"></span> HARDGRID. Toate drepturile rezervate.</span><span>Ilustrațiile sunt demonstrative</span></div>
+</div></footer>
+
+<nav class="dock" id="dock" aria-label="Contact rapid"><a data-tel><svg class="ic"><use href="#ph"/></svg>Sună</a><a class="u" data-wa target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a><a class="c" href="#contact"><svg class="ic"><use href="#dc"/></svg>Ofertă</a></nav>
+<a class="wa" data-wa target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+/* DATELE TALE. Câmpurile goale dispar din pagină. */
+var CONFIG={telefon:"0749 380 976",whatsapp:"40749380976",email:"",firma:"",formEndpoint:""};
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+$$("[data-tel]").forEach(function(e){e.href="tel:+"+CONFIG.whatsapp});$$("[data-tt]").forEach(function(e){e.textContent=CONFIG.telefon});
+$$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Bună ziua, aș dori o ofertă pentru un proiect.")});
+var c=[];if(CONFIG.telefon)c.push('<a href="tel:+'+CONFIG.whatsapp+'">'+CONFIG.telefon+'</a>');if(CONFIG.whatsapp)c.push('<a href="https://wa.me/'+CONFIG.whatsapp+'" target="_blank" rel="noopener">WhatsApp</a>');if(CONFIG.email)c.push('<a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>');
+$("#fc").innerHTML=c.join("");if(CONFIG.firma)$("#fl").textContent=CONFIG.firma;
+if(!CONFIG.telefon)$$("[data-tel],[data-wa]").forEach(function(e){e.remove()});
+$("#an").textContent=new Date().getFullYear();
+$$("[data-svc]").forEach(function(a){a.addEventListener("click",function(){$("#sv").value=a.dataset.svc})});
+/* antet și meniu cu 3 linii */
+var hd=$("#hd"),mn=$("#mn"),bg=$("#bg");function sc(){hd.classList.toggle("s",scrollY>50)}addEventListener("scroll",sc,{passive:true});sc();
+function tm(o){mn.classList.toggle("open",o);bg.classList.toggle("x",o);hd.classList.toggle("o",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Închide meniul":"Deschide meniul");document.body.style.overflow=o?"hidden":""}
+bg.onclick=function(){tm(!mn.classList.contains("open"))};mn.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){tm(false)})});
+addEventListener("keydown",function(e){if(e.key=="Escape")tm(false)});
+/* bara fixă se ascunde când formularul e pe ecran */
+var dk=$("#dock");if("IntersectionObserver"in window)new IntersectionObserver(function(es){dk.classList.toggle("off",es[0].isIntersecting)},{threshold:.15}).observe($("#contact"));
+/* apariție la scroll */
+if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});$$(".rv").forEach(function(e){io.observe(e)})}else{$$(".rv").forEach(function(e){e.classList.add("in")})}
+/* formular: cererea pleacă prin endpoint (dacă e setat) sau prin WhatsApp, mesaj precompletat */
+var f=$("#f"),mm=$("#msg");
+f.addEventListener("submit",function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+ var d=new FormData(f);
+ var txt="Bună ziua, aș dori o ofertă.\nServiciu: "+d.get("serviciu")+"\nNume: "+d.get("nume")+"\nTelefon: "+d.get("tel")+(d.get("email")?"\nE-mail: "+d.get("email"):"")+"\nDetalii: "+d.get("mesaj")+(d.get("nda")?"\nDoresc NDA înainte să trimit documentația.":"");
+ if(CONFIG.formEndpoint){
+  fetch(CONFIG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:d}).then(function(r){if(!r.ok)throw 0;f.reset();mm.textContent="Cererea a fost trimisă. Revenim cu un răspuns."}).catch(function(){mm.textContent="Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne."});return}
+ if(CONFIG.whatsapp){
+  window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt),"_blank","noopener");
+  mm.textContent="Am deschis WhatsApp cu mesajul completat. Cererea ajunge la noi după ce apeși Trimite acolo.";return}
+ mm.textContent="Nu avem încă o metodă de contact configurată. Te rugăm să ne contactezi altfel."});
+</script>
 </body>
 </html>
