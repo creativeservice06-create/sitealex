@@ -61,28 +61,30 @@ section{padding:clamp(56px,8vw,104px) 0}
 .bg.x span:nth-child(1){top:22px;transform:rotate(45deg)}.bg.x span:nth-child(2){opacity:0}.bg.x span:nth-child(3){top:22px;transform:rotate(-45deg)}
 @media(max-width:1020px){.mn{position:fixed;inset:0;background:var(--k);display:none;flex-direction:column;justify-content:center;padding:90px 28px 28px;gap:16px;z-index:-1}.mn.open{display:flex}.mn a{font:700 1.9rem "Space Grotesk",sans-serif;color:var(--iv)}.mc{display:flex;flex-direction:column;gap:10px;margin-top:18px}.mc a{font:700 1rem Inter,sans-serif;color:inherit}.mc .btn{color:var(--k)}.mc .btn.o{color:var(--iv)}.bg{display:block}.tel{display:none}.hd .w{height:68px}.lg b{font-size:1.28rem}.lg svg{width:36px;height:36px}}
 /* hero */
-.hero{position:relative;background:var(--k);color:var(--iv);padding:128px 0 0;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(#000 30%,transparent 92%);mask-image:linear-gradient(#000 30%,transparent 92%);pointer-events:none}
-.hero::after{content:"";position:absolute;left:-10%;top:-30%;width:60%;height:90%;background:radial-gradient(closest-side,rgba(244,119,33,.14),transparent);pointer-events:none}
-.hero .w{position:relative;z-index:1}
-.ht{max-width:1000px}
-.hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);margin:16px 0 22px;line-height:1.05}.hero h1 span{color:var(--or)}
-.hero .lead{color:var(--cg);font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:60ch;margin:0}
-.dr{display:grid;gap:12px;margin-top:32px;max-width:760px}@media(min-width:640px){.dr{grid-template-columns:1fr 1fr}}
-.door{display:flex;align-items:center;gap:14px;padding:17px 20px;text-decoration:none;border-radius:var(--r);border:2px solid var(--or);transition:transform .2s,box-shadow .2s,background .2s}
-.door.a{background:var(--or);color:var(--k)}.door.b{color:var(--iv)}.door.b:hover{background:rgba(255,255,255,.06)}.door:hover{transform:translateY(-2px)}.door.a:hover{box-shadow:0 10px 22px rgba(244,119,33,.3)}
-.door b{display:block;font:700 1.02rem/1.25 Inter,sans-serif}.door small{display:block;font-size:.84rem;opacity:.85;margin-top:3px;line-height:1.4}.door svg{width:26px;height:26px;flex:none;margin-left:auto}
-.wl{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:var(--cg);font-size:.95rem;text-decoration:none}.wl:hover{color:#fff}.wl svg{width:20px;height:20px;fill:#3fbf78}
-.pano{position:relative;margin-top:54px;border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:#0e1113}
-.pano img{width:100%;height:auto;aspect-ratio:1672/623;object-fit:cover;object-position:76% 50%}
-@media(max-width:700px){.pano img{aspect-ratio:16/11}}
-.pano i{position:absolute;width:30px;height:30px;border:3px solid var(--or)}.pano i:nth-of-type(1){top:12px;left:12px;border-right:0;border-bottom:0}.pano i:nth-of-type(2){top:12px;right:12px;border-left:0;border-bottom:0}
-.pano span{position:absolute;right:16px;bottom:14px;background:rgba(20,23,26,.85);color:var(--iv);padding:5px 12px;border-radius:3px}
-.facts{display:grid;grid-template-columns:1fr 1fr;background:var(--k2);border:1px solid var(--line);border-top:0}@media(min-width:900px){.facts{grid-template-columns:repeat(4,1fr)}}
-.facts div{padding:20px 22px;border-top:1px solid var(--line);border-left:1px solid var(--line);font-size:.9rem;color:var(--cg);line-height:1.4}
-.facts div:nth-child(-n+2){border-top:0}.facts div:nth-child(odd){border-left:0}
-@media(min-width:900px){.facts div{border-top:0}.facts div:nth-child(odd){border-left:1px solid var(--line)}.facts div:first-child{border-left:0}}
-.facts b{display:block;color:var(--iv);font:700 1rem "Space Grotesk",sans-serif;margin-bottom:3px}.facts b::before{content:"";display:inline-block;width:8px;height:8px;background:var(--or);margin-right:9px}
+.hero{position:relative;background:var(--k);color:var(--iv);overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:80% 50%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--k) 0%,rgba(20,23,26,.97) 26%,rgba(20,23,26,.62) 50%,rgba(20,23,26,.08) 78%),linear-gradient(0deg,rgba(20,23,26,.92) 0%,transparent 26%)}
+.cap{position:absolute;right:22px;bottom:140px;z-index:1;color:rgba(244,242,236,.72)}
+.hero-in{position:relative;z-index:1;min-height:min(780px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding-top:152px}
+.ht{max-width:580px}
+.hero .eb{display:flex;align-items:center;gap:14px}.hero .eb::before{content:"";width:32px;height:2px;background:var(--or)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);margin:22px 0 22px;line-height:1.06;letter-spacing:-.028em}
+.hero .lead{color:var(--cg);font-size:clamp(1.02rem,1.4vw,1.14rem);max-width:46ch;margin:0}
+.hb{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:36px}
+.lnk{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--iv);padding:6px 0;border-bottom:1px solid rgba(244,242,236,.35);transition:border-color .2s,color .2s}.lnk:hover{border-color:var(--or);color:#fff}.lnk svg{width:18px;height:18px}
+.hs{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(244,242,236,.16)}
+.hs a{display:block;padding:22px 22px 26px 0;text-decoration:none;color:var(--iv);height:100%}
+.hs .m{color:var(--or);display:block;margin-bottom:8px}
+.hs b{display:block;font:700 1.02rem "Space Grotesk",sans-serif;transition:color .2s}.hs small{display:block;font-size:.84rem;color:var(--cg);margin-top:3px;line-height:1.4}
+.hs a:hover b{color:var(--or)}
+@media(max-width:900px){
+ .hero-bg{inset:0 0 auto 0;height:430px}
+ .hero-bg::after{background:linear-gradient(0deg,var(--k) 0%,rgba(20,23,26,.45) 55%,rgba(20,23,26,.25) 100%)}
+ .hero-in{min-height:0;padding-top:350px}
+ .cap{top:84px;bottom:auto;right:16px}
+ .hs{grid-template-columns:1fr 1fr;margin-top:44px}.hs a{padding:18px 14px 20px 0}
+}
 /* servicii */
 .sg{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .sv{background:#fff;border:1px solid var(--cg);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -141,9 +143,16 @@ summary::after{content:"+";color:var(--ot);font-size:1.5rem;line-height:1;flex:n
 label{font-weight:600;font-size:.88rem}input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px;font:inherit;font-size:16px;border:1px solid var(--cg);border-radius:var(--r);background:var(--iv);color:var(--k)}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--or);box-shadow:0 0 0 3px rgba(244,119,33,.2)}textarea{min-height:120px;resize:vertical}
 .chk{display:flex;gap:10px;font-weight:400;margin:12px 0}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
 .btn.f{width:100%;margin-top:8px}#msg{font-weight:600;margin-top:14px;min-height:1.5em;font-size:.94rem}
-footer{background:var(--k);color:var(--cg);padding:60px 0 0;font-size:.92rem;padding-bottom:96px}
-.fg{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.fg a{display:block;text-decoration:none;color:var(--iv);margin-bottom:7px}.fg a:hover{color:var(--or)}
-.fbt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:38px;padding:18px 0}
+footer{background:#0f1214;color:var(--cg);padding:72px 0 0;font-size:.93rem;padding-bottom:96px;border-top:1px solid var(--line)}
+.ft{display:grid;gap:40px 36px;grid-template-columns:1fr}@media(min-width:700px){.ft{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.ft{grid-template-columns:1.5fr 1fr 1fr 1.2fr}}
+.ft h4{margin:0 0 16px;font-weight:500}
+.ft nav a,.ft #fc a{display:block;text-decoration:none;color:var(--iv);padding:5px 0;transition:color .2s}.ft nav a:hover,.ft #fc a:hover{color:var(--or)}
+.ft .fd{max-width:36ch;margin:18px 0 24px;color:var(--cg)}
+.ft #fc .fp{font:700 1.3rem "Space Grotesk",sans-serif;margin-bottom:4px}
+.ft .fm{margin:12px 0 0;color:var(--cg)}
+.fbt{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:56px;padding:22px 0;font-size:.8rem;color:#8d949b}
+.fbt a{color:var(--cg);text-decoration:none}.fbt a:hover{color:var(--or)}
+.fl{display:flex;flex-wrap:wrap;gap:6px 22px}
 /* bară fixă mobil + WhatsApp */
 .dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;padding:6px;background:rgba(20,23,26,.97);border:1px solid #3d4448;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.4);transition:transform .35s}
 .dock.off{transform:translateY(140%)}
@@ -178,25 +187,23 @@ footer{background:var(--k);color:var(--cg);padding:60px 0 0;font-size:.92rem;pad
 </div></header>
 
 <main>
-<div class="hero" id="sus"><div class="w">
-  <div class="ht">
-    <div class="m eb">Studio tehnic independent / Brașov</div>
-    <h1>Proiecte de case și desene tehnice <span>pentru construcții.</span></h1>
-    <p class="lead">Facem arhitectură și rezistență pentru casa ta și desenăm în AutoCAD pentru proiectanți. Primești planșe clare, cantități și devize, gândite pentru execuție.</p>
-    <div class="dr">
-      <a class="door a" href="#beneficiari"><span><b>Vreau să construiesc o casă</b><small>Arhitectură și rezistență într-un singur proiect</small></span><svg><use href="#ar"/></svg></a>
-      <a class="door b" href="#profesionisti"><span><b>Sunt proiectant sau constructor</b><small>Desenare AutoCAD și suport pe structură</small></span><svg><use href="#ar"/></svg></a>
+<div class="hero" id="sus">
+  <div class="hero-bg"><img src="img/hero-pan.webp" alt="Casă modernă: o parte desen tehnic, o parte construcție finalizată" width="1672" height="623" fetchpriority="high"><span class="cap m">Randare demonstrativă</span></div>
+  <div class="w hero-in">
+    <div class="ht">
+      <div class="m eb">Studio tehnic independent / Brașov</div>
+      <h1>Proiecte de case și desene tehnice pentru construcții.</h1>
+      <p class="lead">Facem arhitectură și rezistență pentru casa ta și desenăm în AutoCAD pentru proiectanți. Primești planșe clare, cantități și devize, gândite pentru execuție.</p>
+      <div class="hb"><a class="btn" href="#contact">Cere o ofertă</a><a class="lnk" href="#servicii">Vezi serviciile<svg class="ic"><use href="#ar"/></svg></a></div>
     </div>
-    <a class="wl" data-wa target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Sau scrie-ne direct pe WhatsApp</a>
+    <ul class="hs">
+      <li><a href="#servicii"><span class="m">01</span><b>Proiecte de case</b><small>Arhitectură și rezistență</small></a></li>
+      <li><a href="#servicii"><span class="m">02</span><b>Proiect de rezistență</b><small>Fundații, planșee, armare</small></a></li>
+      <li><a href="#servicii"><span class="m">03</span><b>Desenare AutoCAD</b><small>Planșe și digitalizare CAD</small></a></li>
+      <li><a href="#deviz"><span class="m">04</span><b>Devize și cantități</b><small>Extrase și deviz în Excel</small></a></li>
+    </ul>
   </div>
-  <div class="pano"><img src="img/hero-pan.webp" alt="Casă modernă: o parte desen tehnic, o parte construcție finalizată" width="1672" height="623" fetchpriority="high"><i></i><i></i><span class="m">Randare demonstrativă</span></div>
-  <div class="facts">
-    <div><b>Experiență din execuție</b>Desene gândite pentru șantier</div>
-    <div><b>Confidențialitate</b>NDA la cerere</div>
-    <div><b>DWG · PDF · XLSX</b>Formatele pe care le folosești</div>
-    <div><b>Ofertă scrisă</b>Preț și termen înainte de start</div>
-  </div>
-</div></div>
+</div>
 
 <section id="servicii"><div class="w">
   <div class="hdg rv"><div class="m eb">Ce facem</div><h2>Tot ce ține de documentația tehnică a unei construcții</h2><p>De la schiță la planșă, de la planșă la cantități și costuri. Alege serviciul de care ai nevoie.</p></div>
@@ -261,7 +268,7 @@ footer{background:var(--k);color:var(--cg);padding:60px 0 0;font-size:.92rem;pad
   </div>
 </div></section>
 
-<section class="why"><div class="w">
+<section class="why" id="de-ce"><div class="w">
   <div class="hdg rv"><div class="m eb">De ce HARDGRID</div><h2>Desenăm știind cum se construiește</h2><p>Studioul a fost înființat de un inginer constructor cu experiență practică în execuție. Se vede în claritatea desenelor și în soluțiile care se pot executa.</p></div>
   <div class="g3">
     <div class="tile rv"><b>01</b><h3 style="margin-top:8px">Experiență din șantier</h3><p>Știm cum se toarnă, se armează și se montează, deci detaliile sunt gândite pentru execuție.</p></div>
@@ -311,12 +318,21 @@ footer{background:var(--k);color:var(--cg);padding:60px 0 0;font-size:.92rem;pad
 </main>
 
 <footer><div class="w">
-  <div class="fg">
-    <div><div class="lg" style="margin-bottom:14px"><svg><use href="#sy"/></svg><span><b>HARDGRID<i></i></b><small>Studio tehnic de proiectare</small></span></div><p>Precizie în fiecare linie.</p></div>
-    <div><div class="m eb" style="margin-bottom:12px">Linkuri utile</div><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC SAL</a><a href="#">Politica de confidențialitate</a><a href="#">Termeni și condiții</a><a href="#">Politica de cookies</a></div>
-    <div><div class="m eb" style="margin-bottom:12px">Contact</div><span id="fc"></span><p id="fl" style="margin-top:8px"></p></div>
+  <div class="ft">
+    <div>
+      <a class="lg" href="#sus" aria-label="HARDGRID, sus"><svg><use href="#sy"/></svg><span><b>HARDGRID<i></i></b><small>Studio tehnic de proiectare</small></span></a>
+      <p class="fd">Studio tehnic din Brașov. Arhitectură și rezistență pentru case, desenare AutoCAD, cantități și devize.</p>
+      <a class="btn" href="#contact">Cere o ofertă</a>
+    </div>
+    <nav aria-label="Servicii"><h4 class="m eb">Servicii</h4><a href="#contact" data-svc="Proiect de casă">Proiecte de case</a><a href="#contact" data-svc="Proiect de rezistență">Proiect de rezistență</a><a href="#contact" data-svc="Desenare AutoCAD">Desenare AutoCAD</a><a href="#contact" data-svc="Digitalizare CAD">Digitalizare CAD</a><a href="#contact" data-svc="Devize și cantități">Devize și cantități</a><a href="#contact" data-svc="Documentație tehnică">Documentații tehnice</a></nav>
+    <nav aria-label="Studio"><h4 class="m eb">Studio</h4><a href="#de-ce">De ce HARDGRID</a><a href="#proces">Cum lucrăm</a><a href="#proiecte">Proiecte</a><a href="#intrebari">Întrebări frecvente</a><a href="#contact">Contact</a></nav>
+    <div><h4 class="m eb">Contact</h4><div id="fc"></div><p class="fm">Brașov și împrejurimi</p><p class="fm" id="fl"></p></div>
   </div>
-  <div class="fbt m"><span>© <span id="an"></span> HARDGRID. Toate drepturile rezervate.</span><span>Ilustrațiile sunt demonstrative</span></div>
+  <div class="fbt">
+    <span>© <span id="an"></span> HARDGRID. Toate drepturile rezervate.</span>
+    <span class="fl"><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC SAL</a><span id="legal" class="fl"></span></span>
+    <span>Ilustrațiile sunt demonstrative · <a href="#sus">Sus ↑</a></span>
+  </div>
 </div></footer>
 
 <nav class="dock" id="dock" aria-label="Contact rapid"><a data-tel><svg class="ic"><use href="#ph"/></svg>Sună</a><a class="u" data-wa target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a><a class="c" href="#contact"><svg class="ic"><use href="#dc"/></svg>Ofertă</a></nav>
@@ -324,12 +340,14 @@ footer{background:var(--k);color:var(--cg);padding:60px 0 0;font-size:.92rem;pad
 
 <script>
 /* DATELE TALE. Câmpurile goale dispar din pagină. */
-var CONFIG={telefon:"0749 380 976",whatsapp:"40749380976",email:"",firma:"",formEndpoint:""};
+var CONFIG={telefon:"0749 380 976",whatsapp:"40749380976",email:"",firma:"",cui:"",adresa:"",formEndpoint:"",legal:{confidentialitate:"",termeni:"",cookies:""}};
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 $$("[data-tel]").forEach(function(e){e.href="tel:+"+CONFIG.whatsapp});$$("[data-tt]").forEach(function(e){e.textContent=CONFIG.telefon});
 $$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Bună ziua, aș dori o ofertă pentru un proiect.")});
-var c=[];if(CONFIG.telefon)c.push('<a href="tel:+'+CONFIG.whatsapp+'">'+CONFIG.telefon+'</a>');if(CONFIG.whatsapp)c.push('<a href="https://wa.me/'+CONFIG.whatsapp+'" target="_blank" rel="noopener">WhatsApp</a>');if(CONFIG.email)c.push('<a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>');
-$("#fc").innerHTML=c.join("");if(CONFIG.firma)$("#fl").textContent=CONFIG.firma;
+var c=[];if(CONFIG.telefon)c.push('<a class="fp" href="tel:+'+CONFIG.whatsapp+'">'+CONFIG.telefon+'</a>');if(CONFIG.whatsapp)c.push('<a href="https://wa.me/'+CONFIG.whatsapp+'" target="_blank" rel="noopener">Scrie-ne pe WhatsApp</a>');if(CONFIG.email)c.push('<a href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>');
+$("#fc").innerHTML=c.join("");
+var fl=[CONFIG.firma,CONFIG.cui?"CUI "+CONFIG.cui:"",CONFIG.adresa].filter(Boolean).join(" · ");if(fl)$("#fl").textContent=fl;else $("#fl").remove();
+$("#legal").innerHTML=[["confidentialitate","Politica de confidențialitate"],["termeni","Termeni și condiții"],["cookies","Politica de cookies"]].filter(function(x){return CONFIG.legal[x[0]]}).map(function(x){return '<a href="'+CONFIG.legal[x[0]]+'">'+x[1]+'</a>'}).join("");
 if(!CONFIG.telefon)$$("[data-tel],[data-wa]").forEach(function(e){e.remove()});
 $("#an").textContent=new Date().getFullYear();
 $$("[data-svc]").forEach(function(a){a.addEventListener("click",function(){$("#sv").value=a.dataset.svc})});
