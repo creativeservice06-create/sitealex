@@ -85,24 +85,42 @@ section{padding:clamp(56px,8vw,104px) 0}
 /* servicii pe scurt */
 .strip{background:#fff;border-bottom:1px solid var(--cg)}
 .strip ul{list-style:none;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr)}
-.strip a{display:block;padding:26px 24px;text-decoration:none;color:var(--k);height:100%;transition:background .2s}
+.strip a{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;padding:24px 22px;text-decoration:none;color:var(--k);height:100%;transition:background .2s}
 .strip li+li a{border-left:1px solid var(--cg)}.strip li:first-child a{padding-left:0}
 .strip a:hover{background:var(--iv)}
-.strip .m{color:var(--ot);display:block;margin-bottom:6px}
-.strip b{display:block;font:700 1.02rem "Space Grotesk",sans-serif}
-.strip small{display:block;font-size:.85rem;color:var(--mut);margin-top:2px;line-height:1.4}
-@media(max-width:900px){.strip ul{grid-template-columns:1fr 1fr}.strip a{padding:18px 16px}.strip li:nth-child(odd) a{border-left:0;padding-left:0}.strip li:nth-child(even) a{border-left:1px solid var(--cg)}.strip li:nth-child(n+3) a{border-top:1px solid var(--cg)}}
+.si{width:46px;height:46px;padding:10px;background:var(--k);color:var(--or);border-radius:var(--r)}
+.strip .m{color:var(--ot);display:block;margin-bottom:4px}
+.strip b{display:block;font:700 1rem "Space Grotesk",sans-serif}
+.strip small{display:block;font-size:.84rem;color:var(--mut);margin-top:2px;line-height:1.4}
+@media(max-width:1100px){.strip a{grid-template-columns:1fr;gap:12px;align-items:start}}
+@media(max-width:900px){.strip ul{grid-template-columns:1fr 1fr}.strip a{padding:18px 16px}.strip li:nth-child(odd) a{border-left:0;padding-left:0}.strip li:nth-child(even) a{border-left:1px solid var(--cg)}.strip li:nth-child(n+3) a{border-top:1px solid var(--cg)}.si{width:40px;height:40px;padding:9px}}
 /* servicii */
 .sg{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.sv{background:#fff;border:1px solid var(--cg);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
+.sv{background:#fff;border:1px solid var(--cg);border-radius:var(--r);padding:0;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
 .sv:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--k)}
-.sv-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.ico{width:54px;height:54px;padding:12px;background:var(--k);color:var(--or);border-radius:var(--r)}
-.sv-h .m{color:var(--mut)}
+.il{position:relative;background-color:var(--k);color:var(--iv);aspect-ratio:16/10;border-bottom:3px solid var(--or);background-image:linear-gradient(rgba(244,242,236,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(244,242,236,.06) 1px,transparent 1px);background-size:20px 20px}
+.il svg{display:block;width:100%;height:100%}
+.tg{position:absolute;top:12px;right:14px;color:var(--or);background:var(--k);padding:2px 8px;border:1px solid var(--line)}
+.sb{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.sb h3{margin:0}
 .sv p{font-size:.95rem;color:var(--mut);margin:8px 0 14px}
 .sv ul{list-style:none;margin:0 0 20px;padding:0;font-size:.92rem}.sv li{padding:5px 0 5px 22px;position:relative}.sv li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;background:var(--or)}
 .sv a{margin-top:auto;font-weight:700;text-decoration:none;color:var(--k);display:inline-flex;gap:8px;align-items:center}.sv a::after{content:"→";color:var(--ot);transition:transform .2s}.sv a:hover::after{transform:translateX(4px)}
 .note{font-size:.88rem;color:var(--mut);margin:26px 0 0;max-width:74ch}
+/* desen tehnic */
+.a1,.a2,.ad,.ao,.fw,.fw2,.fh{stroke-linejoin:round;stroke-linecap:round}
+.a1{fill:none;stroke:currentColor;stroke-width:1.5}
+.a2{fill:none;stroke:currentColor;stroke-width:.9;opacity:.5}
+.ad{fill:none;stroke:#F47721;stroke-width:1}
+.ao{fill:none;stroke:#F47721;stroke-width:2}
+.sk{fill:none;stroke:#14171A;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fw{fill:rgba(244,242,236,.05);stroke:currentColor;stroke-width:1.5}
+.fw2{fill:rgba(244,242,236,.13);stroke:currentColor;stroke-width:1.5}
+.fh{fill:url(#ht);stroke:currentColor;stroke-width:1.3}
+.fo{fill:#F47721;stroke:none}
+.wn{fill:#14171A;stroke:currentColor;stroke-width:1}
+.at{font:500 8px "JetBrains Mono",ui-monospace,monospace;fill:currentColor;stroke:none;letter-spacing:.02em}
+.at.ato{fill:#F47721}
 /* pentru cine */
 .two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
 .pn{padding:clamp(26px,4vw,44px);border-radius:var(--r)}.pn.a{background:var(--k);color:var(--iv)}.pn.b{background:var(--iv);border:2px solid var(--k)}
@@ -170,6 +188,17 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
 .wa{display:none;position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.32);transition:transform .2s}.wa:hover{transform:scale(1.06)}.wa svg{width:30px;height:30px;fill:#fff}
 @media(min-width:1021px){.dock{display:none}.wa{display:grid}footer{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+/* tema desen tehnic */
+.pn{position:relative;overflow:hidden}.pn>*{position:relative;z-index:1}
+.pn>.wm{position:absolute;z-index:0;right:-30px;bottom:-24px;width:340px;height:212px;opacity:.1;pointer-events:none}
+.pn.b>.wm{opacity:.09;color:var(--k)}
+.hdg .eb{display:flex;align-items:center;gap:12px}.hdg .eb::before{content:"";width:28px;height:2px;background:var(--or)}
+.dk{background-image:linear-gradient(rgba(244,242,236,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,242,236,.035) 1px,transparent 1px);background-size:40px 40px}
+.cg{background-image:linear-gradient(rgba(20,23,26,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,23,26,.05) 1px,transparent 1px);background-size:40px 40px}
+#contact{background:linear-gradient(rgba(244,242,236,.03) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(244,242,236,.03) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(rgba(20,23,26,.9),rgba(20,23,26,.94)),url(img/res-garden.webp) center/cover}
+.bento figure.dr{background-color:var(--k);color:var(--iv);background-image:linear-gradient(rgba(244,242,236,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(244,242,236,.06) 1px,transparent 1px);background-size:20px 20px}
+.bento figure.dr figcaption{bottom:auto;top:12px;left:12px}
+.bento figure.dr svg{display:block;width:100%;height:100%;padding:10px}
 /* mobil: detalii */
 @media(max-width:759px){.bento{grid-template-columns:1fr 1fr}.bento figure{aspect-ratio:1/1}.bento figure:first-child{grid-column:1/-1;aspect-ratio:16/11}.bento figcaption{left:8px;bottom:8px;font-size:.6rem;padding:3px 8px}}
 @media(max-width:700px){
@@ -177,8 +206,8 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
  section{padding:48px 0}
  .hdg{margin-bottom:26px}.hdg p{font-size:1rem}
  h2{font-size:1.65rem}
- .sv,.tile{padding:22px}.pn{padding:24px}
- .sv-h{margin-bottom:16px}.ico{width:48px;height:48px;padding:11px}
+ .tile{padding:22px}.pn{padding:24px}.sb{padding:20px 22px 22px}
+ .pn>.wm{width:240px;height:150px;right:-30px;bottom:-16px}
  .pn .btn{width:100%}
  .stp{gap:24px}.stp div{padding-left:56px}
  .dv{gap:32px}
@@ -202,6 +231,94 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
 <symbol id="ic-dig" viewBox="0 0 24 24"><path class="ic" d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
 <symbol id="ic-dev" viewBox="0 0 24 24"><path class="ic" d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></symbol>
 <symbol id="ic-set" viewBox="0 0 24 24"><path class="ic" d="M8 3h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 3v5h5M9 13h6M9 17h6"/></symbol>
+<pattern id="ht" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="rgba(244,242,236,.55)" stroke-width="1"/></pattern>
+<symbol id="il-casa" viewBox="0 0 320 200"><g transform="translate(-20 10)">
+<path class="a2" d="M160 168 250 123 190 93 100 138Z"/>
+<path class="fw" d="M160 168 250 123V73L160 118Z"/>
+<path class="fw2" d="M160 168 100 138V88L160 118Z"/>
+<path class="fw" d="M100 88 130 78 160 118Z"/>
+<path class="fw2" d="M160 118 250 73 220 33 130 78Z"/>
+<path class="a1" d="M130 78 220 33"/>
+<path class="a1" d="M173.5 143 196 132V110L173.5 121Z"/><path class="a1" d="M209.5 125 232 114V92L209.5 103Z"/>
+<path class="ao" d="M142 159 124 150V116L142 125Z"/>
+<path class="ad" d="M160 178 250 133M160 172V184M250 127V139" stroke-dasharray="none"/>
+<path class="ad" d="M262 123V73M256 123h12M256 73h12"/>
+<text class="at ato" transform="translate(206 168) rotate(-26.6)" text-anchor="middle">10,00 m</text>
+<text class="at ato" x="268" y="101">H 3,00</text>
+</g></symbol>
+<symbol id="il-rez" viewBox="0 0 320 200">
+<rect class="fh" x="40" y="40" width="70" height="100"/>
+<rect class="ao" x="48" y="48" width="54" height="84" rx="4"/>
+<circle class="fo" cx="56" cy="124" r="4.5"/><circle class="fo" cx="75" cy="124" r="4.5"/><circle class="fo" cx="94" cy="124" r="4.5"/><circle class="fo" cx="56" cy="56" r="3.5"/><circle class="fo" cx="94" cy="56" r="3.5"/>
+<path class="ad" d="M40 154H110M40 149v10M110 149v10M26 40V140M21 40h10M21 140h10"/>
+<text class="at ato" x="75" y="168" text-anchor="middle">b = 25</text>
+<text class="at ato" transform="translate(18 90) rotate(-90)" text-anchor="middle">h = 40</text>
+<text class="at" x="40" y="28">SECȚIUNE 1-1</text>
+<rect class="fw" x="140" y="70" width="160" height="36"/>
+<path class="fw2" d="M150 120 160 106 170 120ZM270 120 280 106 290 120Z"/>
+<path class="ad" d="M146 88H190M250 88H294" style="stroke-width:24;stroke-dasharray:1.2 5;stroke-linecap:butt"/>
+<path class="ad" d="M190 88H250" style="stroke-width:24;stroke-dasharray:1.2 12;stroke-linecap:butt"/>
+<path class="ao" d="M146 100H294M146 76H294"/>
+<text class="at" x="140" y="58">ARMARE GRINDĂ</text>
+<text class="at ato" x="220" y="138" text-anchor="middle">Ø12 · etr. Ø8/10</text>
+<path class="a2" d="M122 40V150" stroke-dasharray="3 3"/>
+</symbol>
+<symbol id="il-cad" viewBox="0 0 320 200">
+<path class="a1" d="M60 40H260V160H60Z" style="stroke-width:3.2"/>
+<path class="a1" d="M60 110H130M160 110H260M160 40V110" style="stroke-width:2.4"/>
+<rect class="wn" x="90" y="37" width="40" height="6"/><rect class="wn" x="257" y="60" width="6" height="30"/><rect class="wn" x="95" y="157" width="50" height="6"/><rect class="wn" x="200" y="156" width="30" height="8"/>
+<path class="a2" d="M130 110V140A30 30 0 0 0 160 110M200 160V130A30 30 0 0 1 230 160"/>
+<path class="ad" d="M60 24H260M60 19v10M260 19v10M44 40V160M39 40h10M39 160h10"/>
+<text class="at ato" x="160" y="17" text-anchor="middle">10,00</text>
+<text class="at ato" transform="translate(32 100) rotate(-90)" text-anchor="middle">6,00</text>
+<text class="at" x="95" y="80" text-anchor="middle">LIVING</text><text class="at" x="210" y="80" text-anchor="middle">BUCĂTĂRIE</text><text class="at" x="95" y="138" text-anchor="middle">DORMITOR</text>
+<path class="ad" d="M270 140H300M285 125V155"/><rect class="fo" x="282" y="137" width="6" height="6"/>
+<text class="at ato" x="304" y="172" text-anchor="end">x 10.00  y 6.00</text>
+</symbol>
+<symbol id="il-dig" viewBox="0 0 320 200">
+<rect x="20" y="45" width="104" height="110" fill="#EAE7DF"/>
+<path class="sk" d="M34 68 60 66 90 69 112 67 110 100 113 134 86 136 58 133 35 135 36 100ZM60 66 59 100 36 101M59 100 111 99"/>
+<path class="sk" d="M70 84 78 86M90 118 99 117" style="stroke-width:1"/>
+<path class="ao" d="M134 100H188M180 93 190 100 180 107"/>
+<text class="at ato" x="160" y="88" text-anchor="middle">DWG</text>
+<path class="a1" d="M200 66H300V136H200Z" style="stroke-width:3"/><path class="a1" d="M226 66V100H200M226 100H300" style="stroke-width:2.2"/>
+<path class="ad" d="M200 52H300M200 47v10M300 47v10"/>
+<rect class="fo" x="197" y="63" width="6" height="6"/><rect class="fo" x="297" y="63" width="6" height="6"/><rect class="fo" x="297" y="133" width="6" height="6"/><rect class="fo" x="197" y="133" width="6" height="6"/><rect class="fo" x="223" y="97" width="6" height="6"/>
+<text class="at" x="72" y="172" text-anchor="middle">PDF / HÂRTIE</text><text class="at ato" x="250" y="160" text-anchor="middle">DESEN CAD EDITABIL</text>
+</symbol>
+<symbol id="il-dev" viewBox="0 0 320 200">
+<path class="a1" d="M34 44H140V130H34ZM87 44V130M34 87H140"/>
+<rect class="fh" x="30" y="40" width="8" height="8"/><rect class="fh" x="83" y="40" width="8" height="8"/><rect class="fh" x="136" y="40" width="8" height="8"/><rect class="fh" x="30" y="83" width="8" height="8"/><rect class="fh" x="83" y="83" width="8" height="8"/><rect class="fh" x="136" y="83" width="8" height="8"/><rect class="fh" x="30" y="126" width="8" height="8"/><rect class="fh" x="83" y="126" width="8" height="8"/><rect class="fh" x="136" y="126" width="8" height="8"/>
+<text class="at" x="34" y="28">FUNDAȚII</text>
+<text class="at" x="170" y="52">BETON m³</text><text class="at ato" x="300" y="52" text-anchor="end">24,5</text><rect class="fo" x="170" y="57" width="120" height="5"/>
+<text class="at" x="170" y="82">ARMĂTURĂ kg</text><text class="at ato" x="300" y="82" text-anchor="end">1.840</text><rect class="fo" x="170" y="87" width="84" height="5"/>
+<text class="at" x="170" y="112">COFRAJ m²</text><text class="at ato" x="300" y="112" text-anchor="end">96</text><rect class="fo" x="170" y="117" width="100" height="5"/>
+<text class="at" x="170" y="142">ZIDĂRIE m²</text><text class="at ato" x="300" y="142" text-anchor="end">210</text><rect class="fo" x="170" y="147" width="60" height="5"/>
+<path class="a1" d="M170 164H300"/><text class="at" x="170" y="180" style="font-weight:700">Σ DEVIZ</text><text class="at" x="300" y="180" text-anchor="end">.xlsx</text>
+</symbol>
+<symbol id="il-doc" viewBox="0 0 320 200">
+<rect class="fw" x="92" y="22" width="150" height="112"/>
+<rect class="fw" x="76" y="38" width="150" height="112"/>
+<rect style="fill:#1B2024;stroke:currentColor;stroke-width:1.5" x="60" y="54" width="150" height="112"/>
+<rect class="a2" x="66" y="60" width="138" height="100"/>
+<path class="a1" d="M78 128H128V104L103 88 78 104ZM103 88 128 104M88 118h8v10h-8zM108 118h8v10h-8z"/>
+<path class="a1" d="M140 118H198V160M140 138H198M168 138V160"/>
+<text class="at ato" x="144" y="132" style="font-size:6.5px">HARDGRID</text><text class="at" x="144" y="152" style="font-size:6.5px">A-04</text><text class="at" x="173" y="152" style="font-size:6.5px">1:50</text>
+<path class="ad" d="M78 140H128M78 136v8M128 136v8"/>
+<path class="a2" d="M140 72H198M140 82H180M140 92H190"/>
+<g transform="translate(236 118)"><rect class="fo" width="60" height="22"/><text class="at" x="30" y="14" text-anchor="middle" style="fill:#14171A;font-weight:700">DWG · PDF</text></g>
+</symbol>
+<symbol id="il-sheet" viewBox="0 0 400 260">
+<rect style="fill:#14171A;stroke:currentColor;stroke-width:2" x="6" y="6" width="388" height="248"/>
+<rect class="a2" x="14" y="14" width="372" height="232"/>
+<use href="#il-cad" x="18" y="22" width="240" height="150"/>
+<use href="#il-casa" x="266" y="22" width="116" height="72"/>
+<use href="#il-rez" x="266" y="98" width="116" height="72"/>
+<path class="a1" d="M14 184H386M250 184V246M318 184V246M14 215H386"/>
+<text class="at ato" x="22" y="200" style="font-size:10px;font-weight:700">HARDGRID</text><text class="at" x="22" y="236" style="font-size:8px">PROIECT CASĂ P / DEMONSTRATIV</text>
+<text class="at" x="258" y="200">PLANȘA</text><text class="at ato" x="258" y="236" style="font-size:14px;font-weight:700">A-01</text>
+<text class="at" x="326" y="200">SCARA</text><text class="at" x="326" y="236" style="font-size:12px">1:100</text>
+</symbol>
 </svg>
 
 <header class="hd" id="hd"><div class="w">
@@ -225,21 +342,21 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
   </div>
 </div>
 <div class="strip"><ul class="w">
-  <li><a href="#servicii"><span class="m">01</span><b>Proiecte de case</b><small>Arhitectură și rezistență</small></a></li>
-  <li><a href="#servicii"><span class="m">02</span><b>Proiect de rezistență</b><small>Fundații, planșee, armare</small></a></li>
-  <li><a href="#servicii"><span class="m">03</span><b>Desenare AutoCAD</b><small>Planșe și digitalizare CAD</small></a></li>
-  <li><a href="#deviz"><span class="m">04</span><b>Devize și cantități</b><small>Extrase și deviz în Excel</small></a></li>
+  <li><a href="#servicii"><svg class="si ic" aria-hidden="true"><use href="#ic-casa"/></svg><span><span class="m">01</span><b>Proiecte de case</b><small>Arhitectură și rezistență</small></span></a></li>
+  <li><a href="#servicii"><svg class="si ic" aria-hidden="true"><use href="#ic-rez"/></svg><span><span class="m">02</span><b>Proiect de rezistență</b><small>Fundații, planșee, armare</small></span></a></li>
+  <li><a href="#servicii"><svg class="si ic" aria-hidden="true"><use href="#ic-cad"/></svg><span><span class="m">03</span><b>Desenare AutoCAD</b><small>Planșe și digitalizare CAD</small></span></a></li>
+  <li><a href="#deviz"><svg class="si ic" aria-hidden="true"><use href="#ic-dev"/></svg><span><span class="m">04</span><b>Devize și cantități</b><small>Extrase și deviz în Excel</small></span></a></li>
 </ul></div>
 
 <section id="servicii"><div class="w">
   <div class="hdg rv"><div class="m eb">Ce facem</div><h2>Tot ce ține de documentația tehnică a unei construcții</h2><p>De la schiță la planșă, de la planșă la cantități și costuri. Alege serviciul de care ai nevoie.</p></div>
   <div class="sg">
-    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-casa"/></svg><span class="m">01</span></div><h3>Proiecte de case</h3><p>Arhitectură și rezistență coordonate, pentru o casă pe care o poți construi.</p><ul><li>Planuri, fațade și secțiuni</li><li>Calcul structural</li><li>Planșe de rezistență</li></ul><a href="#contact" data-svc="Proiect de casă">Cere o ofertă</a></article>
-    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-rez"/></svg><span class="m">02</span></div><h3>Proiect de rezistență</h3><p>Pentru beneficiari și arhitecți care au deja planurile.</p><ul><li>Fundații, planșee, grinzi, stâlpi</li><li>Planuri de cofraj și armare</li><li>Detalii constructive</li></ul><a href="#contact" data-svc="Proiect de rezistență">Cere o ofertă</a></article>
-    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-cad"/></svg><span class="m">03</span></div><h3>Desenare AutoCAD</h3><p>Redactăm planșele după schițele și calculele tale.</p><ul><li>Desen structural și arhitectural</li><li>Modificări în planșe existente</li><li>Predare în DWG și PDF</li></ul><a href="#contact" data-svc="Desenare AutoCAD">Cere o ofertă</a></article>
-    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-dig"/></svg><span class="m">04</span></div><h3>Digitalizare CAD</h3><p>Transformăm hârtia și PDF-ul în desen editabil.</p><ul><li>PDF și scanări în DWG</li><li>Schițe redesenate vectorial</li><li>Fișiere CAD organizate pe layere</li></ul><a href="#contact" data-svc="Digitalizare CAD">Cere o ofertă</a></article>
-    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-dev"/></svg><span class="m">05</span></div><h3>Devize 360° și cantități</h3><p>Știi ce costă construcția înainte să înceapă.</p><ul><li>Extrase de armătură, beton, cofraj</li><li>Cantități de zidărie și finisaje</li><li>Deviz pe categorii, în Excel</li></ul><a href="#contact" data-svc="Devize și cantități">Cere o ofertă</a></article>
-    <article class="sv rv"><div class="sv-h"><svg class="ico"><use href="#ic-set"/></svg><span class="m">06</span></div><h3>Documentații tehnice</h3><p>Seturi de planșe ordonate, gata de predat.</p><ul><li>Organizarea și actualizarea planșelor</li><li>Integrarea observațiilor primite</li><li>Pregătirea formatelor de predare</li></ul><a href="#contact" data-svc="Documentație tehnică">Cere o ofertă</a></article>
+    <article class="sv rv"><div class="il"><svg viewBox="0 0 320 200" role="img" aria-label="Ilustrație: Proiecte de case"><use href="#il-casa"/></svg><span class="m tg">01</span></div><div class="sb"><h3>Proiecte de case</h3><p>Arhitectură și rezistență coordonate, pentru o casă pe care o poți construi.</p><ul><li>Planuri, fațade și secțiuni</li><li>Calcul structural</li><li>Planșe de rezistență</li></ul><a href="#contact" data-svc="Proiect de casă">Cere o ofertă</a></div></article>
+    <article class="sv rv"><div class="il"><svg viewBox="0 0 320 200" role="img" aria-label="Ilustrație: Proiect de rezistență"><use href="#il-rez"/></svg><span class="m tg">02</span></div><div class="sb"><h3>Proiect de rezistență</h3><p>Pentru beneficiari și arhitecți care au deja planurile.</p><ul><li>Fundații, planșee, grinzi, stâlpi</li><li>Planuri de cofraj și armare</li><li>Detalii constructive</li></ul><a href="#contact" data-svc="Proiect de rezistență">Cere o ofertă</a></div></article>
+    <article class="sv rv"><div class="il"><svg viewBox="0 0 320 200" role="img" aria-label="Ilustrație: Desenare AutoCAD"><use href="#il-cad"/></svg><span class="m tg">03</span></div><div class="sb"><h3>Desenare AutoCAD</h3><p>Redactăm planșele după schițele și calculele tale.</p><ul><li>Desen structural și arhitectural</li><li>Modificări în planșe existente</li><li>Predare în DWG și PDF</li></ul><a href="#contact" data-svc="Desenare AutoCAD">Cere o ofertă</a></div></article>
+    <article class="sv rv"><div class="il"><svg viewBox="0 0 320 200" role="img" aria-label="Ilustrație: Digitalizare CAD"><use href="#il-dig"/></svg><span class="m tg">04</span></div><div class="sb"><h3>Digitalizare CAD</h3><p>Transformăm hârtia și PDF-ul în desen editabil.</p><ul><li>PDF și scanări în DWG</li><li>Schițe redesenate vectorial</li><li>Fișiere CAD organizate pe layere</li></ul><a href="#contact" data-svc="Digitalizare CAD">Cere o ofertă</a></div></article>
+    <article class="sv rv"><div class="il"><svg viewBox="0 0 320 200" role="img" aria-label="Ilustrație: Devize 360° și cantități"><use href="#il-dev"/></svg><span class="m tg">05</span></div><div class="sb"><h3>Devize 360° și cantități</h3><p>Știi ce costă construcția înainte să înceapă.</p><ul><li>Extrase de armătură, beton, cofraj</li><li>Cantități de zidărie și finisaje</li><li>Deviz pe categorii, în Excel</li></ul><a href="#contact" data-svc="Devize și cantități">Cere o ofertă</a></div></article>
+    <article class="sv rv"><div class="il"><svg viewBox="0 0 320 200" role="img" aria-label="Ilustrație: Documentații tehnice"><use href="#il-doc"/></svg><span class="m tg">06</span></div><div class="sb"><h3>Documentații tehnice</h3><p>Seturi de planșe ordonate, gata de predat.</p><ul><li>Organizarea și actualizarea planșelor</li><li>Integrarea observațiilor primite</li><li>Pregătirea formatelor de predare</li></ul><a href="#contact" data-svc="Documentație tehnică">Cere o ofertă</a></div></article>
   </div>
   <p class="note">Oferim și consultanță tehnică pentru situații apărute pe șantier, în Brașov și în împrejurimi.</p>
 </div></section>
@@ -248,9 +365,9 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
   <div class="hdg rv"><div class="m eb">Pentru cine lucrăm</div><h2>Două feluri de colaborare, același nivel de precizie</h2></div>
   <div class="two">
     <div class="pn a rv" id="beneficiari"><div class="m eb">Pentru beneficiari</div><h2>Vrei să construiești o casă</h2><p>Nu trebuie să cauți separat arhitect și inginer. Lucrăm planurile și structura împreună, ca să nu apară surprize în execuție.</p>
-      <ul><li>Arhitectură și rezistență într-un singur proiect</li><li>Ajutor la pregătirea documentației pentru autorizare</li><li>Listă de cantități și deviz pentru construcție</li><li>Fiecare cerere este analizată individual</li></ul><a class="btn" href="#contact" data-svc="Proiect de casă">Cer o ofertă pentru casa mea</a></div>
+      <ul><li>Arhitectură și rezistență într-un singur proiect</li><li>Ajutor la pregătirea documentației pentru autorizare</li><li>Listă de cantități și deviz pentru construcție</li><li>Fiecare cerere este analizată individual</li></ul><a class="btn" href="#contact" data-svc="Proiect de casă">Cer o ofertă pentru casa mea</a><svg class="wm" viewBox="0 0 320 200" aria-hidden="true"><use href="#il-casa"/></svg></div>
     <div class="pn b rv" id="profesionisti"><div class="m eb">Pentru profesioniști</div><h2>Ești proiectant sau constructor</h2><p>Preluăm desenarea și redactarea când ai prea mult de lucru. Tu păstrezi soluțiile și relația cu clientul.</p>
-      <ul><li>Desenare structurală și arhitecturală în AutoCAD</li><li>Digitalizare, extrase de cantități, devize</li><li>Colaborare punctuală, pe proiect sau recurentă</li><li>Livrare sub marca ta și acord de confidențialitate (NDA)</li></ul><a class="btn" href="#contact" data-svc="Colaborare profesionist">Propun o colaborare</a></div>
+      <ul><li>Desenare structurală și arhitecturală în AutoCAD</li><li>Digitalizare, extrase de cantități, devize</li><li>Colaborare punctuală, pe proiect sau recurentă</li><li>Livrare sub marca ta și acord de confidențialitate (NDA)</li></ul><a class="btn" href="#contact" data-svc="Colaborare profesionist">Propun o colaborare</a><svg class="wm" viewBox="0 0 320 200" aria-hidden="true"><use href="#il-cad"/></svg></div>
   </div>
   <p class="note">Serviciile de desenare și redactare nu transferă către HARDGRID responsabilitatea profesională asupra soluțiilor de proiectare ale clientului.</p>
 </div></section>
@@ -311,7 +428,7 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
   <div class="bento rv">
     <figure><img src="img/res-facade.webp" alt="Concept de casă parter, beton aparent și lemn" loading="lazy" width="772" height="420"><figcaption class="m">Randare demonstrativă</figcaption></figure>
     <figure><img src="img/res-detail.webp" alt="Detaliu de fațadă cu lamele din lemn" loading="lazy" width="480" height="250"><figcaption class="m">Detaliu / Demonstrativ</figcaption></figure>
-    <figure><img src="img/res-garden.webp" alt="Casă modernă cu grădină" loading="lazy" width="832" height="321"><figcaption class="m">Grădină / Demonstrativ</figcaption></figure>
+    <figure class="dr"><svg viewBox="0 0 400 260" role="img" aria-label="Planșă tehnică demonstrativă cu plan, axonometrie și detaliu de armare"><use href="#il-sheet"/></svg><figcaption class="m">Planșă / Demonstrativ</figcaption></figure>
   </div>
   <div style="margin-top:30px"><a class="btn" href="#contact" data-svc="Proiect de casă">Vreau un proiect personalizat</a></div>
 </div></section>
