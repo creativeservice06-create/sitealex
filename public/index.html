@@ -63,10 +63,10 @@ section{padding:clamp(56px,8vw,104px) 0}
 /* hero */
 .hero{position:relative;background:var(--k);color:var(--iv);overflow:hidden}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:20% 50%}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,26,.72) 0%,transparent 24%),linear-gradient(270deg,var(--k) 0%,rgba(20,23,26,.96) 22%,rgba(20,23,26,.66) 44%,rgba(20,23,26,.04) 70%),linear-gradient(0deg,rgba(20,23,26,.5) 0%,transparent 22%)}
-.cap{position:absolute;left:22px;bottom:18px;z-index:1;color:rgba(244,242,236,.82)}
-.hero-in{position:relative;z-index:1;min-height:min(620px,100svh);display:flex;align-items:center;justify-content:flex-end;padding-top:110px;padding-bottom:64px}
+.hero-bg img{position:absolute;top:0;right:0;width:76%;height:100%;object-fit:cover;object-position:16% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 42%);mask-image:linear-gradient(90deg,transparent 8%,#000 42%)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,26,.7) 0%,transparent 24%),linear-gradient(0deg,rgba(20,23,26,.5) 0%,transparent 22%)}
+.cap{position:absolute;right:22px;bottom:18px;z-index:1;color:rgba(244,242,236,.82)}
+.hero-in{position:relative;z-index:1;min-height:min(620px,100svh);display:flex;align-items:center;justify-content:flex-start;padding-top:110px;padding-bottom:64px}
 .ht{max-width:500px}
 .hero .eb{display:flex;align-items:center;gap:14px}.hero .eb::before{content:"";width:32px;height:2px;background:var(--or)}
 .hero h1{font-size:clamp(2rem,3.5vw,3rem);margin:20px 0 18px;line-height:1.1;letter-spacing:-.025em}
@@ -75,9 +75,9 @@ section{padding:clamp(56px,8vw,104px) 0}
 .lnk{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:var(--iv);padding:6px 0;border-bottom:1px solid rgba(244,242,236,.35);transition:border-color .2s,color .2s}.lnk:hover{border-color:var(--or);color:#fff}.lnk svg{width:18px;height:18px}
 @media(max-width:900px){
  .hero-bg{position:relative;inset:auto;height:270px}
- .hero-bg img{object-position:14% 50%}
+ .hero-bg img{position:static;width:100%;object-position:14% 50%;-webkit-mask-image:none;mask-image:none}
  .hero-bg::after{background:linear-gradient(180deg,rgba(20,23,26,.7) 0%,transparent 30%),linear-gradient(0deg,var(--k) 0%,transparent 42%)}
- .cap{left:16px;bottom:16px;font-size:.62rem}
+ .cap{left:16px;right:auto;bottom:16px;font-size:.62rem}
  .hero-in{min-height:0;display:block;padding:6px 22px 44px}
  .ht{max-width:none}
  .hb{flex-direction:column;align-items:stretch;gap:18px}.hb .lnk{align-self:flex-start}
@@ -159,7 +159,8 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
 .f2 a{color:var(--iv);text-decoration:none;font-weight:500}.f2 a:hover{color:var(--or)}
 .fbt{display:flex;justify-content:space-between;align-items:center;gap:10px 28px;flex-wrap:wrap;padding:20px 0;font-size:.8rem;color:#8d949b}
 .fbt a{color:var(--cg);text-decoration:none}.fbt a:hover{color:var(--or)}
-.fl{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fl{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+#legal:empty{display:none}
 @media(max-width:700px){.f1{align-items:flex-start}.fct{width:100%}.fct a{flex:1 1 auto;justify-content:center}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.fbt{flex-direction:column;align-items:flex-start;gap:12px}}
 /* bară fixă mobil + WhatsApp */
 .dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;padding:6px;background:rgba(20,23,26,.97);border:1px solid #3d4448;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,.4);transition:transform .35s}
@@ -353,8 +354,7 @@ footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padd
   <nav class="f2" aria-label="Meniu subsol"><a href="#servicii">Servicii</a><a href="#deviz">Devize</a><a href="#proces">Cum lucrăm</a><a href="#proiecte">Proiecte</a><a href="#de-ce">De ce HARDGRID</a><a href="#intrebari">Întrebări</a><a href="#contact">Contact</a></nav>
   <div class="fbt">
     <span>© <span id="an"></span> HARDGRID. Toate drepturile rezervate.<span id="fl"></span></span>
-    <span class="fl"><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC SAL</a><span id="legal" class="fl"></span></span>
-    <a href="#sus">Sus ↑</a>
+    <span class="fl"><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener">ANPC SAL</a><span id="legal" class="fl"></span><a href="#sus">Sus ↑</a></span>
   </div>
 </div></footer>
 
