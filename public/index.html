@@ -464,7 +464,7 @@ body.nolb{overflow:hidden}
   <div class="rv"><div class="m eb">Solicită o ofertă</div><h2 style="margin:14px 0 16px">Spune-ne la ce lucrezi.</h2><p style="color:var(--cg)">Completează formularul. Cu cât ne dai mai multe detalii, cu atât oferta este mai exactă.</p>
     <ul class="nx"><li>Analizăm cererea ta</li><li>Îți trimitem oferta cu preț și termen</li><li>Începem după ce confirmi</li></ul>
     <div class="cl"><a class="btn o" data-tel><svg class="ic"><use href="#ph"/></svg><span data-tt>Sună</span></a><a class="btn o" data-wa target="_blank" rel="noopener"><svg style="fill:currentColor"><use href="#wa"/></svg>WhatsApp</a></div></div>
-  <form class="fc rv" id="f" novalidate>
+  <form class="fc rv" id="f" novalidate><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="fr"><label>Nume și prenume *<input name="nume" required autocomplete="name"></label><label>Telefon *<input name="tel" type="tel" required autocomplete="tel"></label></div>
     <div class="fr"><label>E-mail<input name="email" type="email" autocomplete="email"></label><label>Serviciu *<select name="serviciu" id="sv"><option>Proiect de casă</option><option>Proiect de rezistență</option><option>Desenare AutoCAD</option><option>Digitalizare CAD</option><option>Devize și cantități</option><option>Documentație tehnică</option><option>Colaborare profesionist</option></select></label></div>
     <label>Detalii despre proiect *<textarea name="mesaj" required placeholder="Locație, suprafață, număr de planșe, termen dorit"></textarea></label>
@@ -495,7 +495,7 @@ body.nolb{overflow:hidden}
 
 <script>
 /* DATELE TALE. Câmpurile goale dispar din pagină. */
-var CONFIG={telefon:"0749 380 976",whatsapp:"40749380976",email:"",firma:"",cui:"",adresa:"",formEndpoint:"",web3key:"",legal:{confidentialitate:"",termeni:"",cookies:""}};
+var CONFIG={telefon:"0749 380 976",whatsapp:"40749380976",email:"",firma:"",cui:"",adresa:"",formEndpoint:"/api/contact",legal:{confidentialitate:"",termeni:"",cookies:""}};
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
 $$("[data-tel]").forEach(function(e){e.href="tel:+"+CONFIG.whatsapp});$$("[data-tt]").forEach(function(e){e.textContent=CONFIG.telefon});
 $$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Bună ziua, aș dori o ofertă pentru un proiect.")});
@@ -520,10 +520,8 @@ var f=$("#f"),mm=$("#msg");
 f.addEventListener("submit",function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
  var d=new FormData(f);
  var txt="Bună ziua, aș dori o ofertă.\nServiciu: "+d.get("serviciu")+"\nNume: "+d.get("nume")+"\nTelefon: "+d.get("tel")+(d.get("email")?"\nE-mail: "+d.get("email"):"")+"\nDetalii: "+d.get("mesaj")+(d.get("nda")?"\nDoresc NDA înainte să trimit documentația.":"");
- if(CONFIG.web3key){CONFIG.formEndpoint="https://api.web3forms.com/submit";d.append("access_key",CONFIG.web3key);d.append("subject","Cerere nouă de pe site: "+d.get("serviciu")+" - "+d.get("nume"));d.append("from_name","Site HARDGRID");if(d.get("email"))d.append("replyto",d.get("email"))}
  if(CONFIG.formEndpoint){
-  var gs=CONFIG.formEndpoint.indexOf("script.google.com")>-1;
-  (gs?fetch(CONFIG.formEndpoint,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)}).then(function(){return{ok:true}}):fetch(CONFIG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:d})).then(function(r){if(!r.ok)throw 0;f.reset();mm.textContent="Cererea a fost trimisă. Revenim cu un răspuns."}).catch(function(){mm.textContent="Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne."});return}
+  fetch(CONFIG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:d}).then(function(r){if(!r.ok)throw 0;f.reset();mm.textContent="Cererea a fost trimisă. Revenim cu un răspuns."}).catch(function(){mm.textContent="Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne."});return}
  if(CONFIG.whatsapp){
   window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt),"_blank","noopener");
   mm.textContent="Am deschis WhatsApp cu mesajul completat. Cererea ajunge la noi după ce apeși Trimite acolo.";return}
