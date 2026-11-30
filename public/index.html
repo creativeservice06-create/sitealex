@@ -521,7 +521,8 @@ f.addEventListener("submit",function(e){e.preventDefault();if(!f.checkValidity()
  var d=new FormData(f);
  var txt="Bună ziua, aș dori o ofertă.\nServiciu: "+d.get("serviciu")+"\nNume: "+d.get("nume")+"\nTelefon: "+d.get("tel")+(d.get("email")?"\nE-mail: "+d.get("email"):"")+"\nDetalii: "+d.get("mesaj")+(d.get("nda")?"\nDoresc NDA înainte să trimit documentația.":"");
  if(CONFIG.formEndpoint){
-  fetch(CONFIG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:d}).then(function(r){if(!r.ok)throw 0;f.reset();mm.textContent="Cererea a fost trimisă. Revenim cu un răspuns."}).catch(function(){mm.textContent="Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne."});return}
+  var gs=CONFIG.formEndpoint.indexOf("script.google.com")>-1;
+  (gs?fetch(CONFIG.formEndpoint,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)}).then(function(){return{ok:true}}):fetch(CONFIG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:d})).then(function(r){if(!r.ok)throw 0;f.reset();mm.textContent="Cererea a fost trimisă. Revenim cu un răspuns."}).catch(function(){mm.textContent="Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne."});return}
  if(CONFIG.whatsapp){
   window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt),"_blank","noopener");
   mm.textContent="Am deschis WhatsApp cu mesajul completat. Cererea ajunge la noi după ce apeși Trimite acolo.";return}
