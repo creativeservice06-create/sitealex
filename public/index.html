@@ -164,7 +164,7 @@ summary::after{content:"+";color:var(--ot);font-size:1.5rem;line-height:1;flex:n
 .fr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
 label{font-weight:600;font-size:.88rem}input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px;font:inherit;font-size:16px;border:1px solid var(--cg);border-radius:var(--r);background:var(--iv);color:var(--k)}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--or);box-shadow:0 0 0 3px rgba(244,119,33,.2)}textarea{min-height:120px;resize:vertical}
 .chk{display:flex;gap:10px;font-weight:400;margin:12px 0}.chk input{width:20px;height:20px;margin:2px 0 0;flex:none}
-.btn.f{width:100%;margin-top:8px}#msg{font-weight:600;margin-top:14px;min-height:1.5em;font-size:.94rem}
+.btn.f{width:100%;margin-top:8px}#msg{font-weight:600;margin-top:14px;min-height:1.5em;font-size:.94rem}#msg.ok{color:#1f8a4f}#msg.er{color:#c0392b}
 footer{background:#0f1214;color:var(--cg);padding:52px 0 0;font-size:.93rem;padding-bottom:96px;border-top:1px solid var(--line)}
 .f1{display:flex;justify-content:space-between;align-items:center;gap:26px 40px;flex-wrap:wrap}
 .f1 .fd{margin:14px 0 0;max-width:46ch}
@@ -518,10 +518,10 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(es)
 /* formular: cererea pleacă prin endpoint (dacă e setat) sau prin WhatsApp, mesaj precompletat */
 var f=$("#f"),mm=$("#msg");
 f.addEventListener("submit",function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
- var d=new FormData(f);
+ mm.className="";var d=new FormData(f);
  var txt="Bună ziua, aș dori o ofertă.\nServiciu: "+d.get("serviciu")+"\nNume: "+d.get("nume")+"\nTelefon: "+d.get("tel")+(d.get("email")?"\nE-mail: "+d.get("email"):"")+"\nDetalii: "+d.get("mesaj")+(d.get("nda")?"\nDoresc NDA înainte să trimit documentația.":"");
  if(CONFIG.formEndpoint){
-  fetch(CONFIG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:d}).then(function(r){if(!r.ok)throw 0;f.reset();mm.textContent="Cererea a fost trimisă. Revenim cu un răspuns."}).catch(function(){mm.textContent="Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne."});return}
+  fetch(CONFIG.formEndpoint,{method:"POST",headers:{Accept:"application/json"},body:d}).then(function(r){if(!r.ok)throw 0;f.reset();mm.className="ok";mm.textContent="Cererea a fost trimisă. Revenim cu un răspuns."}).catch(function(){mm.className="er";mm.textContent="Cererea nu a putut fi trimisă. Încearcă din nou sau sună-ne."});return}
  if(CONFIG.whatsapp){
   window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt),"_blank","noopener");
   mm.textContent="Am deschis WhatsApp cu mesajul completat. Cererea ajunge la noi după ce apeși Trimite acolo.";return}
