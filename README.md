@@ -9,3 +9,5 @@ Site static în `public/`, cu o funcție Cloudflare Pages în `functions/api/con
 - `CONTACT_TO` = (opțional) altă adresă care primește cererile; implicit `SMTP_USER`
 
 După ce adaugi secretele, fă un redeploy (GitHub → Actions → Run workflow) și trimite o cerere de test.
+
+_Redeploy declanșat după adăugarea secretelor SMTP._
